@@ -1,28 +1,85 @@
 # 금융통계 기말 프로젝트 최종 보고서 (손해보험 업종)
 
-- **최종 보고서:** [report/report.md](report/report.md)
-- **AI 사용 기록:** [docs/ai_log.md](docs/ai_log.md)
+* **최종 보고서:** [`report/report.md`](report/report.md)
+* **AI 사용 기록:** [`docs/ai_log.md`](docs/ai_log.md)
+* **저장소 주소:** `https://github.com/choi1618-del/2026-financial-stats-project`
+
+---
 
 ## 핵심 결론 요약 (질문 9개)
 
-1. **공통 1:** 약 2년 반 동안 한국 보통주 상위 30위 중 19개(63.3%)가 잔류하고 11개(36.7%)가 교체되었으며(무작위 재배치 기대 0.36개의 53.4배), 전기장비·조선 진입과 화학 이탈, 업종 기준으로는 출판(10종목 이상 기준 전기장비)의 상대 순위 이동이 가장 컸다.
-2. **공통 2:** (작성 예정)
-3. **공통 3:** (작성 예정)
-4. **공통 4:** (작성 예정)
-5. **재무 1:** (작성 예정)
-6. **재무 2:** (작성 예정)
-7. **재무 3:** (작성 예정)
-8. **재무 4:** (작성 예정)
-9. **재무 5:** (작성 예정)
+* **공통 1:** 약 2년 반 동안 한국 보통주 상위 30위 중 19개(63.3%)가 잔류하고 11개(36.7%)가 교체되었으며(무작위 재배치 기대 0.36개의 53.4배), 전기장비·조선 진입과 화학 이탈, 업종 기준으로는 출판(10종목 이상 기준 전기장비)의 상대 순위 이동이 가장 컸다.
+* **공통 2:** (작성 예정)
+* **공통 3:** (작성 예정)
+* **공통 4:** (작성 예정)
+* **재무 1:** (작성 예정)
+* **재무 2:** (작성 예정)
+* **재무 3:** (작성 예정)
+* **재무 4:** (작성 예정)
+* **재무 5:** (작성 예정)
+
+---
 
 ## 실행 방법
 
-1. 패키지 설치: `pip install -r requirements.txt`
-2. 원자료 경로 설정: `.env.example`을 `.env`로 복사하고 `RAW_DATA_DIR` 입력
-3. 코드 실행 순서: (코드 정리 후 추가 예정)
+### 1. 저장소 내려받기 및 패키지 설치
+```bash
+git clone [https://github.com/choi1618-del/2026-financial-stats-project.git](https://github.com/choi1618-del/2026-financial-stats-project.git)
+cd 2026-financial-stats-project
+python3 -m pip install -r requirements.txt
+```
+* 리눅스 서버에서는 `python` 대신 `python3`를 사용한다.
+* 주요 필요 패키지: `pandas`, `numpy`, `matplotlib`, `scipy`, `python-dotenv` (리눅스 한글 깨짐 방지 시 `NanumGothic` 또는 `Noto Sans CJK KR` 글꼴 필요)
+
+### 2. 원자료 위치 설정
+* 수업 아카이브 원자료(`*_history.csv`)는 용량과 자료 보호를 위해 저장소에 올리지 않았으며, **업종 매핑 파일(`data/processed/sector_map.csv`)만 저장소에 포함**되어 있다.
+* `.env.example`을 `.env`로 복사한 뒤, 원자료(`*_history.csv` 파일들이 모여 있는 폴더) 경로를 `RAW_DATA_DIR`에 적는다.
+
+```bash
+cp .env.example .env
+# .env 파일 안에 아래처럼 입력 (.env는 .gitignore로 제외됨)
+# RAW_DATA_DIR=/path/to/stock_csv_results
+```
+
+### 3. 코드 실행 순서
+저장소 루트 폴더에서 순서대로 실행한다.
+
+```bash
+# 공통 1: 시가총액 순위 변화 -> fig01, fig02 및 q1_*.csv 생성
+python3 code/01_q1_rank.py
+```
+* `.env` 파일 없이 바로 실행하려면 앞에 경로를 붙여 돌린다:  
+  `RAW_DATA_DIR=/path/to/stock_csv_results python3 code/01_q1_rank.py`
+* 공통 2~재무 5 스크립트는 확정되는 대로 이 아래에 순서대로 추가한다.
+
+---
 
 ## 그림 · 코드 · CSV 대응표
 
-| 그림 번호 | 파일명 | 생성 코드 | 입력 CSV |
+모든 스크립트는 `RAW_DATA_DIR/*_history.csv`와 `data/processed/sector_map.csv`를 입력으로 읽어 아래 파일들을 생성한다.
+
+| 그림 번호 | 파일명 | 생성 코드 | 입력·대응 CSV (`data/processed/`) |
 | :--- | :--- | :--- | :--- |
-| 그림 1 | `figures/fig01_...png` | `code/03_...py` | `data/processed/...csv` |
+| 그림 1 | `figures/fig01_q1_top30_dumbbell.png` | `code/01_q1_rank.py` | `q1_top30_start.csv`, `q1_data_audit.csv` |
+| 그림 2 | `figures/fig02_q1_sector_moves.png` | `code/01_q1_rank.py` | `q1_sector_moves.csv`, `q1_sector_turnover.csv`, `q1_data_audit.csv` |
+
+*(공통 2~재무 5 그림 생성 후 아래에 행 추가 예정)*
+
+---
+
+## 저장한 CSV 파일 목록
+
+* 모든 중간 CSV는 `encoding="utf-8-sig"`, `index=False`(`reset_index()` 적용)로 저장했다.
+* 앞자리 `0`이 사라지지 않도록 다시 읽을 때 `sector_map.csv`는 `dtype={"종목코드": str}`, `q1_*.csv`는 `dtype={"code": str}`로 읽는다. (용량이 큰 파일이 생기면 `.csv.gz`로 저장)
+
+| 파일명 (`data/processed/`) | 한 행의 정의 | 열 이름 | 행 수 |
+| :--- | :--- | :--- | ---: |
+| `sector_map.csv` | 종목코드 1개의 현재 기준 업종 매핑 | `종목코드`, `종목명`, `업종명` | 3,515 |
+| `q1_data_audit.csv` | 공통 1 원자료 로드·필터·기준선 감사 항목 1개 | `item`, `value` | 32 |
+| `q1_top30_start.csv` | 출발 시점(`2024-04-15`) 시총 상위 30위 종목 1개 | `code`, `name`, `sector`, `r0`, `r1`, `rank_diff`, `log_diff`, `mcap0_tril`, `mcap1_tril`, `status` | 30 |
+| `q1_top30_entered.csv` | 마감 시점(`2026-09-01`) 상위 30위 신규 진입 종목 1개 | `code`, `name`, `sector`, `r0`, `r1`, `rank_diff`, `log_diff`, `mcap0_tril`, `mcap1_tril`, `is_ipo` | 11 |
+| `q1_sector_turnover.csv` | 상위 30위 진입·이탈이 1건 이상 발생한 업종 1개 | `sector`, `in_cnt`, `out_cnt`, `net`, `in_names`, `out_names` | 15 |
+| `q1_sector_moves.csv` | 양쪽 시점 존재·매핑 종목이 5개 이상인 업종 1개 | `sector`, `cnt`, `log_abs_med`, `log_dir_med`, `w_log_move`, `abs_med`, `abs_mean`, `mcap0_sum_tril`, `mcap1_sum_tril`, `sec_r0`, `sec_r1`, `sec_rank_diff` | 67 |
+| `q1_sensitivity.csv` | 정의를 하나 바꾼 민감도 점검 케이스 1개 | `check_item`, `baseline_setting`, `alt_setting`, `metric`, `value` | 6 |
+
+*(공통 2~재무 5 CSV 생성 후 아래에 행 추가 예정)*
