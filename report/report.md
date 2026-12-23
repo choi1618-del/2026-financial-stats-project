@@ -46,8 +46,9 @@
 **① 기준 시점 시가총액 (조 원)**
 
 $$
-M_{i,0} = \frac{\operatorname{median}_{t \in W_0}\left(\text{mktcap}_{i,t}\right)}{10^{12}}, \qquad M_{i,1} = \frac{\operatorname{median}_{t \in W_1}\left(\text{mktcap}_{i,t}\right)}{10^{12}}
+M_{i,0} = \frac{\text{median}_{t \in W_0}\left(\text{mktcap}_{i,t}\right)}{10^{12}}, \qquad M_{i,1} = \frac{\text{median}_{t \in W_1}\left(\text{mktcap}_{i,t}\right)}{10^{12}}
 $$
+
 
 * $\text{mktcap}_{i,t}$: 종목 $i$의 거래일 $t$ 시가총액(원 단위). 원자료 최대값이 $10^{12}$를 초과해 `원 → 조 원`($10^{12}$)으로 환산했다.
 * $W_0$: 출발 기준일(`2024-04-15`) 기준 목표는 전후 ±10거래일이었으나, 데이터 첫날이 `2024-04-15`여서 앞쪽이 잘린 **`2024-04-15 ~ 2024-04-29`(실제 11거래일)** 구간이다.
@@ -57,8 +58,9 @@ $$
 **② 시점별 독립 순위 산정 및 신규상장·상폐 처리**
 
 $$
-r_{i,0} = \operatorname{rank}_{j \in U_0}^{\text{desc}}(M_{j,0}), \qquad r_{i,1} = \operatorname{rank}_{j \in U_1}^{\text{desc}}(M_{j,1})
+r_{i,0} = \text{rank}_{j \in U_0}^{\text{desc}}(M_{j,0}), \qquad r_{i,1} = \text{rank}_{j \in U_1}^{\text{desc}}(M_{j,1})
 $$
+
 
 * $U_0$: 출발 윈도우 시총이 유효한 전체 보통주 집합($|U_0| = 2,522$).
 * $U_1$: 마감 윈도우 시총이 유효한 전체 보통주 집합($N_1 = |U_1| = 2,531$, 신규상장 포함).
@@ -82,8 +84,9 @@ $$
 $$
 
 $$
-M_s = \operatorname{median}_{i \in S_s}\left(\left|\Delta \ln \text{Rank}_i\right|\right), \qquad D_s = \operatorname{median}_{i \in S_s}\left(\Delta \ln \text{Rank}_i\right)
+M_s = \text{median}_{i \in S_s}\left(\left|\Delta \ln \text{Rank}_i\right|\right), \qquad D_s = \text{median}_{i \in S_s}\left(\Delta \ln \text{Rank}_i\right)
 $$
+
 
 $$
 M_s^{(w)} = \frac{\sum_{i \in S_s} \bar{M}_i \left|\Delta \ln \text{Rank}_i\right|}{\sum_{i \in S_s} \bar{M}_i}, \qquad \bar{M}_i = \frac{M_{i,0} + M_{i,1}}{2}
