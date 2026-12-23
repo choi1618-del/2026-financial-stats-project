@@ -1,0 +1,7 @@
+pandas
+numpy
+matplotlib
+scipy
+beautifulsoup4
+tabulate
+python-dotenv
