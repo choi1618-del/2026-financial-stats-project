@@ -41,38 +41,70 @@
 * **[직접 확인한 국내 연구 기입]** 국내 주식시장 시가총액 순위 변화·대형주 유지력을 다룬 연구를 찾았으면 저자·연도·질문·결과를 2~3문장으로 적고, 찾지 못했으면 `"국내 연구는 찾지 못했다"`고 명시한다.
 
 #### 3. 정의
-이 질문은 주가 수익률($r_{i,t}$) 대신 액면분할·주식병합에 불변인 **시가총액**($\text{주가} \times \text{상장주식수}$)을 사용한다. 분석 기간은 `2024-04-15`부터 `2026-09-01`까지(869일, 약 28.6개월, 유효 575거래일)이며, 코드(`code/01_q1_rank.py`)에 적용한 모든 계산 선택은 아래와 같다.
+이 질문은 주가 수익률($r_{i,t}$) 대신 액면분할·주식병합에 불변인 **시가총액**(주가 × 상장주식수)을 사용한다. 분석 기간은 `2024-04-15`부터 `2026-09-01`까지(869일, 약 28.6개월, 유효 575거래일)이며, 코드(`code/01_q1_rank.py`)에 적용한 모든 계산 선택은 아래와 같다.
 
 **① 기준 시점 시가총액 (조 원)**
-$$M_{i,0} = \frac{\operatorname{median}_{t \in W_0}\!\left(\text{mktcap}_{i,t}\right)}{10^{12}}, \qquad M_{i,1} = \frac{\operatorname{median}_{t \in W_1}\!\left(\text{mktcap}_{i,t}\right)}{10^{12}}$$
+
+$$
+M_{i,0} = \frac{\operatorname{median}_{t \in W_0}\left(\text{mktcap}_{i,t}\right)}{10^{12}}, \qquad M_{i,1} = \frac{\operatorname{median}_{t \in W_1}\left(\text{mktcap}_{i,t}\right)}{10^{12}}
+$$
+
 * $\text{mktcap}_{i,t}$: 종목 $i$의 거래일 $t$ 시가총액(원 단위). 원자료 최대값이 $10^{12}$를 초과해 `원 → 조 원`($10^{12}$)으로 환산했다.
-* $W_0$: 출발 기준일(`2024-04-15`) 기준 목표는 전후 $\pm 10$거래일이었으나, 데이터 첫날이 `2024-04-15`여서 앞쪽이 잘린 **`2024-04-15 ~ 2024-04-29`(실제 11거래일)** 구간이다.
+* $W_0$: 출발 기준일(`2024-04-15`) 기준 목표는 전후 ±10거래일이었으나, 데이터 첫날이 `2024-04-15`여서 앞쪽이 잘린 **`2024-04-15 ~ 2024-04-29`(실제 11거래일)** 구간이다.
 * $W_1$: 마감 기준일(`2026-09-01`) **직전 20거래일(`2026-08-05 ~ 2026-09-01`)** 구간이다.
 * 결측 처리: 각 윈도우 안에서 유효 관측일이 **3거래일 이상**(`MIN_WIN_OBS = 3`)일 때만 중앙값을 산출하고, 미만이면 결측(`NaN`)으로 둔다. 마감 시총은 생존 종목(마지막 거래일이 전체 마지막 3거래일 이내)에 한해 계산한다.
 
 **② 시점별 독립 순위 산정 및 신규상장·상폐 처리**
-$$r_{i,0} = \operatorname{rank}_{j \in U_0}^{\text{desc}}(M_{j,0}), \qquad r_{i,1} = \operatorname{rank}_{j \in U_1}^{\text{desc}}(M_{j,1})$$
+
+$$
+r_{i,0} = \operatorname{rank}_{j \in U_0}^{\text{desc}}(M_{j,0}), \qquad r_{i,1} = \operatorname{rank}_{j \in U_1}^{\text{desc}}(M_{j,1})
+$$
+
 * $U_0$: 출발 윈도우 시총이 유효한 전체 보통주 집합($|U_0| = 2,522$).
 * $U_1$: 마감 윈도우 시총이 유효한 전체 보통주 집합($N_1 = |U_1| = 2,531$, 신규상장 포함).
 * 동률 시 종목코드 오름차순으로 순위를 부여했다. 두 시점에 모두 존재하는 종목만 추려 순위를 매기지 않고, 각 시점 전체에서 독립적으로 순위를 매긴 뒤 종목코드 기준 외부 결합(`left join`)해 생존편향을 피했다.
 * 참고 집계 플래그: 첫 20거래일(`ipo_cut_dt`) 이내 관측이 5거래일 미만이면 신규상장(IPO) 추정, 마지막 거래일이 전체 마지막 3거래일 이전이면 마감 미생존(상장폐지·합병 등)으로 구분했다.
 
 **③ 상위 30위 잔류·신규 진입·이탈 개수**
-$$\text{잔류 개수} = \left|\text{Top30}_0 \cap \text{Top30}_1\right|, \qquad \text{신규 진입} = \text{Top30}_1 \setminus \text{Top30}_0, \qquad \text{이탈} = \text{Top30}_0 \setminus \text{Top30}_1$$
-* $\text{Top30}_0 = \{i \in U_0 : r_{i,0} \le 30\}$, $\text{Top30}_1 = \{i \in U_1 : r_{i,1} \le 30\}$.
+
+$$
+\text{Top30}_0 = \{i \in U_0 : r_{i,0} \le 30\}, \qquad \text{Top30}_1 = \{i \in U_1 : r_{i,1} \le 30\}
+$$
+
+$$
+\text{잔류 개수} = \left|\text{Top30}_0 \cap \text{Top30}_1\right|, \qquad \text{신규 진입} = \text{Top30}_1 \setminus \text{Top30}_0, \qquad \text{이탈} = \text{Top30}_0 \setminus \text{Top30}_1
+$$
 
 **④ 종목별·업종별 순위 이동 크기**
-$$\Delta \ln \text{Rank}_i = \ln(r_{i,0}) - \ln(r_{i,1}), \qquad |\Delta \ln \text{Rank}_i| = \left|\ln(r_{i,0}) - \ln(r_{i,1})\right|$$
-$$M_s = \operatorname{median}_{i \in S_s}\!\left(|\Delta \ln \text{Rank}_i|\right), \qquad D_s = \operatorname{median}_{i \in S_s}\!\left(\Delta \ln \text{Rank}_i\right)$$
-$$M_s^{(w)} = \frac{\sum_{i \in S_s} \bar{M}_i \, |\Delta \ln \text{Rank}_i|}{\sum_{i \in S_s} \bar{M}_i}, \qquad \bar{M}_i = \frac{M_{i,0} + M_{i,1}}{2}$$
+
+$$
+\Delta \ln \text{Rank}_i = \ln(r_{i,0}) - \ln(r_{i,1}), \qquad \left|\Delta \ln \text{Rank}_i\right| = \left|\ln(r_{i,0}) - \ln(r_{i,1})\right|
+$$
+
+$$
+M_s = \operatorname{median}_{i \in S_s}\left(\left|\Delta \ln \text{Rank}_i\right|\right), \qquad D_s = \operatorname{median}_{i \in S_s}\left(\Delta \ln \text{Rank}_i\right)
+$$
+
+$$
+M_s^{(w)} = \frac{\sum_{i \in S_s} \bar{M}_i \left|\Delta \ln \text{Rank}_i\right|}{\sum_{i \in S_s} \bar{M}_i}, \qquad \bar{M}_i = \frac{M_{i,0} + M_{i,1}}{2}
+$$
+
 * $\Delta \ln \text{Rank}_i > 0$이면 순위 상승, $< 0$이면 순위 하락이다.
 * $S_s$: 양쪽 시점 순위가 모두 존재하고 현재 업종 매핑 파일(`data/processed/sector_map.csv`)에서 업종 $s$로 분류된 보통주 집합. 표본이 너무 작은 업종을 빼기 위해 $|S_s| \ge 5$인 **67개 업종**만 주 비교에 사용했다.
-* **보조 비교 지표:** 단순 순위 변동폭 $|\Delta \text{Rank}_i| = |r_{i,0} - r_{i,1}|$의 중앙값과 업종 합산 시가총액 순위 변화($\Delta \text{SectorRank}_s = r_{s,0}^{\text{sec}} - r_{s,1}^{\text{sec}}$)도 함께 저장했다(`data/processed/q1_sector_moves.csv`).
+* **보조 비교 지표:** 단순 순위 변동폭 $\lvert r_{i,0} - r_{i,1} \rvert$의 중앙값과 업종 합산 시가총액 순위 변화(`출발 업종 순위 − 마감 업종 순위`)도 함께 저장했다(`data/processed/q1_sector_moves.csv`).
 
-**⑤ 무작위 기준선**
-$$X \sim \text{Hypergeometric}(N_1, K, 30), \qquad E[X] = 30 \times \frac{K}{N_1}$$
-* $N_1 = |U_1| = 2,531$: 마감 시점 유효 보통주 전체 수.
-* $K = |\{i \in \text{Top30}_0 : i \in U_1\}| = 30$: 출발 상위 30위 중 마감 시점에도 유효한 종목 수(출발 상위 30위 내 상장폐지 없음).
+**⑤ 무작위 기준선 (초기하분포)**
+
+$$
+X \sim \text{Hypergeometric}(N_1, K, 30), \qquad E[X] = 30 \times \frac{K}{N_1}
+$$
+
+$$
+K = \left|\{i \in \text{Top30}_0 : i \in U_1\}\right| = 30
+$$
+
+* $N_1 = 2,531$: 마감 시점 유효 보통주 전체 수.
+* $K = 30$: 출발 상위 30위 중 마감 시점에도 유효한 종목 수(출발 상위 30위 내 상장폐지 없음).
 * 의미: 순위 유지력이 전혀 없어 마감 시점 30위 자리가 $N_1$개 종목 중에서 비복원 무작위로 다시 뽑힌다고 가정한 극단적 하한이다. 관측 잔류 수 $x_{\text{obs}}$에 대한 상방 유의확률 $P(X \ge x_{\text{obs}})$를 함께 계산했다.
 
 **⑥  중앙값과 로그 순위 선택 이유**
