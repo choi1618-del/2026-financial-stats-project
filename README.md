@@ -9,7 +9,7 @@
 ## 핵심 결론 요약 (질문 9개)
 
 * **공통 1:** 약 2년 반 동안 한국 보통주 상위 30위 중 19개(63.3%)가 잔류하고 11개(36.7%)가 교체되었으며(무작위 재배치 기대 0.36개의 53.4배), 전기장비·조선 진입과 화학 이탈, 업종 기준으로는 출판(10종목 이상 기준 전기장비)의 상대 순위 이동이 가장 컸다.
-* **공통 2:** (작성 예정)
+* **공통 2:** 2024-04 말~2026-08 말(경과 28개월, 2025-07 결측 연결) 71개 업종(2,527종목)에서 업종 간 수익률 격차는 모든 지표(누적 VW SD `9.62→85.22%p`, 월별 VW SD `7.40→12.82%p` 1.73배, p<0.001)에서 확대되었으며, 상위 5개 업종이 전체 분산의 `61.29%`를 만들었다(손해보험 16위, `+87.91%`).
 * **공통 3:** (작성 예정)
 * **공통 4:** (작성 예정)
 * **재무 1:** (작성 예정)
@@ -47,6 +47,9 @@ cp .env.example .env
 ```bash
 # 공통 1: 시가총액 순위 변화 -> fig01, fig02 및 q1_*.csv 생성
 python3 code/01_q1_rank.py
+
+# 공통 2: 업종 간 수익률 분산 변화 -> fig03, fig04 및 q2_*.csv 생성
+python3 code/02_q2_dispersion.py
 ```
 * `.env` 파일 없이 바로 실행하려면 앞에 경로를 붙여 돌린다:  
   `RAW_DATA_DIR=/path/to/stock_csv_results python3 code/01_q1_rank.py`
@@ -62,6 +65,8 @@ python3 code/01_q1_rank.py
 | :--- | :--- | :--- | :--- |
 | 그림 1 | `figures/fig01_q1_top30_dumbbell.png` | `code/01_q1_rank.py` | `q1_top30_start.csv`, `q1_data_audit.csv` |
 | 그림 2 | `figures/fig02_q1_sector_moves.png` | `code/01_q1_rank.py` | `q1_sector_moves.csv`, `q1_sector_turnover.csv`, `q1_data_audit.csv` |
+| 그림 3 | `figures/fig03_q2_dispersion_trend.png` | `code/02_q2_dispersion.py` | `q2_2_dispersion.csv`, `q2_5_sensitivity.csv`, `q2_data_audit.csv` |
+| 그림 4 | `figures/fig04_q2_sector_fan_and_contrib.png` | `code/02_q2_dispersion.py` | `q2_1_monthly.csv`, `q2_3_sector_summary.csv`, `q2_4_topk_contrib.csv` |
 
 *(공통 2~재무 5 그림 생성 후 아래에 행 추가 예정)*
 
