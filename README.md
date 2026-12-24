@@ -9,7 +9,7 @@
 ## 핵심 결론 요약 (질문 9개)
 
 * **공통 1:** 약 2년 반 동안 한국 보통주 상위 30위 중 19개(63.3%)가 잔류하고 11개(36.7%)가 교체되었으며(무작위 재배치 기대 0.36개의 53.4배), 전기장비·조선 진입과 화학 이탈, 업종 기준으로는 출판(10종목 이상 기준 전기장비)의 상대 순위 이동이 가장 컸다.
-* **공통 2:** 2024-04 말~2026-08 말(경과 28개월, 2025-07 결측 연결) 71개 업종(2,527종목)에서 업종 간 수익률 격차는 모든 지표(누적 VW SD `9.62→85.22%p`, 월별 VW SD `7.40→12.82%p` 1.73배, p<0.001)에서 확대되었으며, 상위 5개 업종이 전체 분산의 `61.29%`를 만들었다(손해보험 16위, `+87.91%`).
+* **공통 2:** 2024-04 말~2026-08 말(경과 28개월, 2025-07 결측·보간 없음, 2025-06→08 2개월 실측 반영) 71개 업종(2,527종목)에서 업종 간 수익률 격차는 모든 지표(누적 VW SD `9.62→85.22%p`, 월별 VW SD `7.40→12.82%p` 1.73배, p<0.001)에서 확대되었으며, 상위 5개 업종이 전체 분산의 `61.29%`를 만들었다(손해보험 16위, `+87.91%`).
 * **공통 3:** (작성 예정)
 * **공통 4:** (작성 예정)
 * **재무 1:** (작성 예정)
@@ -53,7 +53,7 @@ python3 code/02_q2_dispersion.py
 ```
 * `.env` 파일 없이 바로 실행하려면 앞에 경로를 붙여 돌린다:  
   `RAW_DATA_DIR=/path/to/stock_csv_results python3 code/01_q1_rank.py`
-* 공통 2~재무 5 스크립트는 확정되는 대로 이 아래에 순서대로 추가한다.
+* 공통 3~재무 5 스크립트는 확정되는 대로 이 아래에 순서대로 추가한다.
 
 ---
 
@@ -68,14 +68,14 @@ python3 code/02_q2_dispersion.py
 | 그림 3 | `figures/fig03_q2_dispersion_trend.png` | `code/02_q2_dispersion.py` | `q2_2_dispersion.csv`, `q2_5_sensitivity.csv`, `q2_data_audit.csv` |
 | 그림 4 | `figures/fig04_q2_sector_fan_and_contrib.png` | `code/02_q2_dispersion.py` | `q2_1_monthly.csv`, `q2_3_sector_summary.csv`, `q2_4_topk_contrib.csv` |
 
-*(공통 2~재무 5 그림 생성 후 아래에 행 추가 예정)*
+*(공통 3~재무 5 그림 생성 후 아래에 행 추가 예정)*
 
 ---
 
 ## 저장한 CSV 파일 목록
 
 * 모든 중간 CSV는 `encoding="utf-8-sig"`, `index=False`(`reset_index()` 적용)로 저장했다.
-* 앞자리 `0`이 사라지지 않도록 다시 읽을 때 `sector_map.csv`는 `dtype={"종목코드": str}`, `q1_*.csv`는 `dtype={"code": str}`로 읽는다. (용량이 큰 파일이 생기면 `.csv.gz`로 저장)
+* 앞자리 `0`이 사라지지 않도록 다시 읽을 때 `sector_map.csv`는 `dtype={"종목코드": str}`, `q1_*.csv` 및 `q2_corp_actions.csv`는 `dtype={"code": str}`로 읽는다. (용량이 큰 파일이 생기면 `.csv.gz`로 저장)
 
 | 파일명 (`data/processed/`) | 한 행의 정의 | 열 이름 | 행 수 |
 | :--- | :--- | :--- | ---: |
@@ -86,5 +86,12 @@ python3 code/02_q2_dispersion.py
 | `q1_sector_turnover.csv` | 상위 30위 진입·이탈이 1건 이상 발생한 업종 1개 | `sector`, `in_cnt`, `out_cnt`, `net`, `in_names`, `out_names` | 15 |
 | `q1_sector_moves.csv` | 양쪽 시점 존재·매핑 종목이 5개 이상인 업종 1개 | `sector`, `cnt`, `log_abs_med`, `log_dir_med`, `w_log_move`, `abs_med`, `abs_mean`, `mcap0_sum_tril`, `mcap1_sum_tril`, `sec_r0`, `sec_r1`, `sec_rank_diff` | 67 |
 | `q1_sensitivity.csv` | 정의를 하나 바꾼 민감도 점검 케이스 1개 | `check_item`, `baseline_setting`, `alt_setting`, `metric`, `value` | 6 |
+| `q2_data_audit.csv` | 공통 2 원자료 로드·필터·결측월(`2025-07`)·기준선 감사 항목 1개 | `item`, `value` | 24 |
+| `q2_corp_actions.csv` | 기업 이벤트 보정(`1.4/0.7`) 적용 종목×월 1건 | `ym`, `elapsed_m`, `code`, `name`, `sector`, `price_ratio`, `share_ratio`, `raw_ret_pct`, `adj_ret_pct` | 422 |
+| `q2_1_monthly.csv` | 관측 월 × 업종 1개 (28개 관측월 × 71업종) | `ym`, `elapsed_m`, `sector`, `n_stocks_m`, `ret_vw_pct`, `ret_ew_pct`, `cum_vw_pct`, `cum_ew_pct`, `cum_rel_mkt_pct`, `cum_log_pct` | 1,988 |
+| `q2_2_dispersion.csv` | 관측 구간 1개 (`2025-08`은 2개월 실측, `mon_*`는 `NaN`) | `t_cum`, `elapsed_m`, `ym`, `mkt_cum_pct`, `cum_var_vw`, `cum_sd_vw`, `cum_iqr_vw`, `cum_range_vw`, `cum_sd_ew`, `cum_iqr_ew`, `cum_sd_rel_mkt`, `cum_sd_log`, `rw_base_log_sd`, `interval_sd_vw`, `mon_sd_vw`, `mon_iqr_vw`, `mon_sd_ew`, `mon_iqr_ew`, `mon_sd_log` | 27 |
+| `q2_3_sector_summary.csv` | 최종 시점 업종 1개 | `rank_end`, `sector`, `n_stocks`, `cum_vw_pct`, `cum_ew_pct`, `vw_ew_diff`, `cum_log_pct`, `cagr_pct` | 71 |
+| `q2_4_topk_contrib.csv` | 상위·하위 제외 업종 수 `k` 1개 | `k`, `removed_top_sector`, `top_ret_pct`, `var_red_top_pct`, `removed_bot_sector`, `bot_ret_pct`, `var_red_bot_pct` | 15 |
+| `q2_5_sensitivity.csv` | 정의 변경 및 추세 검정 지표 1개 | `metric`, `label`, `n_pts`, `first_6m`, `last_6m`, `diff_6m`, `ratio_6m`, `half1`, `half2`, `spearman_rho`, `spearman_p`, `ols_slope_pm`, `ols_p` | 8 |
 
-*(공통 2~재무 5 CSV 생성 후 아래에 행 추가 예정)*
+*(공통 3~재무 5 CSV 생성 후 아래에 행 추가 예정)*
