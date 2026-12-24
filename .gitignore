@@ -16,3 +16,4 @@ nohup.out
 *.save
 .DS_Store
 Thumbs.db
+data/processed/q3_0_daily.csv.gz
