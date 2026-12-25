@@ -1,0 +1,2 @@
+﻿start_date,end_date,n_trade_days,n_stocks,panel_rows,panel_cols,dup_key_rows,read_fail,no_table,colspan_fallback,strong_but_not_est,is_est_1_before_20250801,is_est_1_after_20250801,actual_future_period_gt,actual_future_period_ge_with_val,total_actual_change_days,adopted_t_star,est_to_actual_days,new_actual_days,filled_empty_days,existing_update_days,est_only_change_days
+2024-04-15,2026-09-02,583,10,55737,19,0,0,0,0,0,5622,5560,0,0,104,90,89,1,0,14,197

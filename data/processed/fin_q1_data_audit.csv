@@ -1,0 +1,18 @@
+﻿item,value
+start_date,2024-04-15
+end_date,2026-09-02
+raw_data_dir,/home/s202420495/stock_csv_results
+stmt_panel_path,data/processed/fin_stmt_panel.csv.gz
+panel_rows,55737
+is_est_1_before_20250801,5622
+is_est_1_after_20250801,5560
+n_stocks_total,10
+n_stocks_insurer,8
+n_stocks_ga,2
+sgi_start_date,2025-03-14
+sgi_trade_days,348
+full_period_trade_days,583
+adj_event_count,1
+adj_event_detail,인카금융서비스(211050) 2024-04-29 비율=4.9988 보정=0.2000
+median_init_opm_pct,9.84
+earnings_dates_adopted,90
