@@ -17,3 +17,5 @@ nohup.out
 .DS_Store
 Thumbs.db
 data/processed/q3_0_daily.csv.gz
+data/processed/q4_0_daily.csv.gz
+data/processed/q4_1_signals.csv.gz

@@ -1,7 +1,7 @@
 # 금융통계 기말 프로젝트 최종 보고서 (손해보험 업종)
 
-- **최종 보고서:** `report/report.md`
-- **AI 사용 기록:** `docs/ai_log.md`
+- **최종 보고서:** [report/report.md](report/report.md)
+- **AI 사용 기록:** [docs/ai_log.md](docs/ai_log.md)
 - **저장소 주소:** https://github.com/choi1618-del/2026-financial-stats-project
 
 ## 핵심 결론 요약 (질문 9개)
@@ -9,7 +9,7 @@
 - **공통 1:** 약 2년 반 동안 한국 보통주 상위 30위 중 19개(63.3%)가 잔류하고 11개(36.7%)가 교체되었으며(무작위 재배치 기대 0.36개의 53.4배), 전기장비·조선 진입과 화학 이탈, 업종 기준으로는 출판(10종목 이상 기준 전기장비)의 상대 순위 이동이 가장 컸다.
 - **공통 2:** 2024-04 말~2026-08 말(경과 28개월, 2025-07 결측·보간 없음, 2025-06→08 2개월 실측 반영) 71개 업종(2,527종목)에서 업종 간 수익률 격차는 모든 지표(누적 VW SD 9.62→85.22%p, 월별 VW SD 7.40→12.82%p 1.73배)에서 확대되었으며, 상위 5개 업종이 전체 분산의 61.29%를 만들었다(손해보험 16위, +87.91%).
 - **공통 3:** 2024-04-16~2026-09-01(573거래일, 2025-07 결측·2025-08-01 제외) 71개 업종(2,527종목·2,485쌍)의 전체 평균 쌍별 상관은 0.4117(보통 날 0.2623)이며, 충격일(|Rm| 상위 10%, 0.6764, p<0.001)과 급등일(0.3663)의 초과 동조는 Forbes·Rigobon 보정(발표 이후 추가) 후 사라진 반면(0.1809·0.1957), 급락일만 양(+)의 초과 동조가 남았다(하위 10% 0.3222, 하위 5% 0.4154; 손해보험–은행 0.6096 최고).
-- **공통 4:** (작성 예정)
+- **공통 4:** 71개 업종(2,492종목, 2024-05~2026-08)에서 거래량 급증(20일 평균 3배 이상, 34,059건)은 가격을 앞서기보다 당일에 함께 움직였으며(당일 +4.72%, 사후 5·10·20일 평균 +0.58→+0.77→+0.80%, 20일 CAR -3.04%로 평상일 -3.08%와 차이 +0.04%p·중앙값 -1.76%), 상승 급증(20일 중앙값 -2.63%·승률 40.4%)과 하락 급증(평균 +2.11%·승률 50.5%)이 엇갈렸으나 기준을 5종·12조합으로 바꿔도 사후 20일 중앙값이 모두 음수(-1.23~-2.73%)로 결론은 같았다(도로와철도운송 CAR +7.81% 최고, 항공사 -6.60% 최저).
 - **재무 1:** (작성 예정)
 - **재무 2:** (작성 예정)
 - **재무 3:** (작성 예정)
@@ -21,7 +21,7 @@
 ### 1. 저장소 내려받기 및 패키지 설치
 
 ```bash
-git clone https://github.com/choi1618-del/2026-financial-stats-project.git
+git clone [https://github.com/choi1618-del/2026-financial-stats-project.git](https://github.com/choi1618-del/2026-financial-stats-project.git)
 cd 2026-financial-stats-project
 python3 -m pip install -r requirements.txt
 ```
@@ -54,11 +54,13 @@ python3 code/02_q2_dispersion.py
 
 # 공통 3: 업종 간 상관 변화 · 국면 비교 · Forbes·Rigobon 보정 -> fig05, fig06 및 q3_*.csv 생성
 python3 code/03_q3_corr.py
+
+# 공통 4: 거래량 급증 전·당일·사후 수익률 및 정의 민감도 -> fig07, fig08 및 q4_*.csv 생성
+python3 code/04_q4_volume.py
 ```
 
-- `.env` 파일 없이 바로 실행하려면 앞에 경로를 붙여 돌린다:
-  `RAW_DATA_DIR=/path/to/stock_csv_results python3 code/01_q1_rank.py`
-- 공통 4~재무 5 스크립트는 확정되는 대로 이 아래에 순서대로 추가한다.
+- `.env` 파일 없이 바로 실행하려면 앞에 경로를 붙여 돌린다: `RAW_DATA_DIR=/path/to/stock_csv_results python3 code/01_q1_rank.py`
+- 재무 1~재무 5 스크립트는 확정되는 대로 이 아래에 순서대로 추가한다.
 
 ## 그림 · 코드 · CSV 대응표
 
@@ -72,16 +74,18 @@ python3 code/03_q3_corr.py
 | 그림 4 | `figures/fig04_q2_sector_fan_and_contrib.png` | `code/02_q2_dispersion.py` | `q2_1_monthly.csv`, `q2_3_sector_summary.csv`, `q2_4_topk_contrib.csv` |
 | 그림 5 | `figures/fig05_q3_corr_dist_and_rolling.png` | `code/03_q3_corr.py` | `q3_2_corr_pairs.csv`, `q3_3_rolling_corr.csv`, `q3_data_audit.csv` |
 | 그림 6 | `figures/fig06_q3_regime_and_boot.png` | `code/03_q3_corr.py` | `q3_4_regime_compare.csv`, `q3_5_boot_dist.csv`, `q3_7_forbes_rigobon.csv`, `q3_data_audit.csv` |
+| 그림 7 | `figures/fig07_q4_volume_trajectory_and_defs.png` | `code/04_q4_volume.py` | `q4_2_def_summary.csv`, `q4_3_dir_summary.csv`, `q4_data_audit.csv` |
+| 그림 8 | `figures/fig08_q4_sector_car_and_kc_heatmap.png` | `code/04_q4_volume.py` | `q4_4_sector_summary.csv`, `q4_6_kc_sensitivity.csv`, `q4_data_audit.csv` |
 
-*(공통 4~재무 5 그림 생성 후 아래에 행 추가 예정)*
+*(재무 1~재무 5 그림 생성 후 아래에 행 추가 예정)*
 
 ## 저장한 CSV 파일 목록
 
 - 모든 중간 CSV는 `encoding="utf-8-sig"`, `index=False`(`reset_index()` 적용)로 저장했다.
-- 앞자리 0이 사라지지 않도록 다시 읽을 때 `sector_map.csv`는 `dtype={"종목코드": str}`, `q1_*.csv`·`q2_corp_actions.csv`·`q3_0_daily.csv.gz`는 `dtype={"code": str}`로 읽는다. (용량이 큰 파일이 생기면 `.csv.gz`로 저장)
+- 앞자리 0이 사라지지 않도록 다시 읽을 때 `sector_map.csv`는 `dtype={"종목코드": str}`, `q1_*.csv`·`q2_corp_actions.csv`·`q3_0_daily.csv.gz`·`q4_0_daily.csv.gz`·`q4_1_signals.csv.gz`는 `dtype={"code": str}`로 읽는다. (용량이 큰 파일이 생기면 `.csv.gz`로 저장)
 
 | 파일명 (`data/processed/`) | 한 행의 정의 | 열 이름 | 행 수 |
-| :--- | :--- | :--- | :---: |
+| :--- | :--- | :--- | ---: |
 | `sector_map.csv` | 종목코드 1개의 현재 기준 업종 매핑 | `종목코드, 종목명, 업종명` | 3,515 |
 | `q1_data_audit.csv` | 공통 1 원자료 로드·필터·기준선 감사 항목 1개 | `item, value` | 32 |
 | `q1_top30_start.csv` | 출발 시점(2024-04-15) 시총 상위 30위 종목 1개 | `code, name, sector, r0, r1, rank_diff, log_diff, mcap0_tril, mcap1_tril, status` | 30 |
@@ -106,5 +110,13 @@ python3 code/03_q3_corr.py
 | `q3_5_boot_dist.csv` | 보통일 무작위 추출 시뮬레이션 1회 (시드 2026) | `sim_id, boot_shock_raw, boot_shock_ex, boot_crash_raw, boot_crash_ex` | 1,000 |
 | `q3_6_rolling_sensitivity.csv` | 롤링 창 길이 민감도 비교 지표×창 길이 1개 | `series, window, n_dates, mean, sd, min, min_date, max, max_date, range_width, corr_60_vs_20` | 6 |
 | `q3_7_forbes_rigobon.csv` | Forbes·Rigobon 변동성 보정 비교 쌍 1개 | `role, comparison, n_hi, n_lo, k_eff_hi, k_eff_lo, var_hi, var_lo, delta, rho_hi_pearson, rho_hi_spearman, rho_lo_pearson, fr_pair_mean, fr_on_mean, diff_raw, diff_after_fr, note` | 7 |
+| `q4_0_daily.csv.gz` | 공통 4 필터 통과 종목×거래일 1건 (약 35.7 MB, `.gitignore` 제외·로컬 생성) | `date, code, name, sector, close, vol, mktcap, gap_days, ret_capped, adj_idx, is_corp_event, is_bad_path` | 로컬 생성 |
+| `q4_1_signals.csv.gz` | `[t-5, t+20]` 충족 유효 거래일 표본 1건 (약 90.8 MB, `.gitignore` 제외·로컬 생성) | `date, quarter, code, sector, vol_ratio20, ret_pre5, ret_d0, fwd_5d, fwd_10d, fwd_20d, car_5d, car_10d, car_20d, trig_base_3x, trig_alt_2x, trig_alt_5x, trig_z60_3, trig_to_3x` | 로컬 생성 |
+| `q4_data_audit.csv` | 공통 4 원자료 로드·필터·공백·이상치·급증 건수 감사 항목 1개 | `item, value` | 19 |
+| `q4_2_def_summary.csv` | 급증 정의 1개 (5종 + 평상일 기준선, 일별 NW 검정 포함) | `def_id, definition, n_events, n_dates, pre5_mean, d0_mean, fwd5_mean, fwd10_mean, fwd20_mean, fwd5_med, fwd10_med, fwd20_med, car5_mean, car10_mean, car20_mean, car20_med, car20_date_mean, car20_nw_t, car20_nw_p, win20_pct, car20_win_pct` | 6 |
+| `q4_3_dir_summary.csv` | 당일(t=0) 주가 방향 1개 (전체·상승·하락·보합·평상일) | `direction, n_events, n_dates, pre5_mean, d0_mean, fwd5_mean, fwd10_mean, fwd20_mean, fwd5_med, fwd10_med, fwd20_med, car5_mean, car10_mean, car20_mean, car20_med, car20_date_mean, car20_nw_t, car20_nw_p, win20_pct, car20_win_pct` | 5 |
+| `q4_4_sector_summary.csv` | 업종 1개 (기본 급증 20건 이상, 사후 20일 CAR 순) | `sector, n_events, n_dates, pre5_mean, d0_mean, fwd5_mean, fwd10_mean, fwd20_mean, fwd5_med, fwd10_med, fwd20_med, car5_mean, car10_mean, car20_mean, car20_med, car20_date_mean, car20_nw_t, car20_nw_p, win20_pct, car20_win_pct, rank_car20` | 71 |
+| `q4_5_interactive_agg.csv` | 업종×분기×방향×정의 집계 1개 (조건별 합계 집계) | `sector, quarter, dir, n, pre5, d0, f5, f10, f20, c5, c10, c20, w20, def_id` | 8,324 |
+| `q4_6_kc_sensitivity.csv` | 이동평균 창(k)×배수(c) 조합 1개 (4×3=12조합 민감도) | `k_days, c_mult, n_events, n_dates, pre5_mean, d0_mean, fwd5_mean, fwd10_mean, fwd20_mean, fwd5_med, fwd10_med, fwd20_med, car5_mean, car10_mean, car20_mean, car20_med, car20_date_mean, car20_nw_t, car20_nw_p, win20_pct, car20_win_pct` | 12 |
 
-*(공통 4~재무 5 CSV 생성 후 아래에 행 추가 예정)*
+*(재무 1~재무 5 CSV 생성 후 아래에 행 추가 예정)*
