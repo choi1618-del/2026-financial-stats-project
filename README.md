@@ -1,6 +1,6 @@
 # 금융통계 기말 프로젝트 최종 보고서 (손해보험 업종)
 
-- **최종 보고서:** [`report/report.md`](https://github.com/choi1618-del/2026-financial-stats-project)
+- **최종 보고서:** https://github.com/choi1618-del/2026-financial-stats-project/report/report.md
 - **AI 사용 기록:** `docs/ai_log.md`
 - **저장소 주소:** https://github.com/choi1618-del/2026-financial-stats-project
 
