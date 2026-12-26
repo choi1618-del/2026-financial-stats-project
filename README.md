@@ -24,7 +24,7 @@
 
 - **재무 4:** 손해보험 원수·재보험 7개사(573거래일)에서 평균 부채비율이 높을수록 연율화 변동성(r=0.67, ρ=0.46)보다 최대낙폭 MDD(r=-0.94, ρ=-1.00, 1~7위 순위 일치)가 더 깊었고, 급락일(하위 10%, Rm≤-1.80%, 58일)에도 고부채 4개사가 저부채 3개사보다 변동성(51.68% vs 47.18%, 보통일 47.73% vs 40.71%)·일평균 수익률(-2.22% vs -1.60%)·하방 5% VaR(-7.26% vs -5.88%) 모두 불리했으나 시장차감(-1.31%p)과 GA 포함 10개사(-5.59%p) 기준에서는 변동성 격차 부호가 역전되었다.
 
-- **재무 5:** (작성 예정)
+- **재무 5:** 동일기간 손해보험 9개사(573거래일) 중 8개사(88.9%)가 초기 저PBR(<1, 전원 ROE>0)이었고 2년 반 뒤 평균 +100.37%(중앙값 +106.81%) 상승했으나, 종료 확정 PBR 기준 해소는 에이플러스에셋 1개사(12.5%, 0.65→1.31, +250.35%)뿐이고 원수·재보험 7개사는 모두 1 미만에 머물렀다(초기 고PBR 인카금융서비스 1개사 +195.71%). 별도 추가한 로그 분해 결과 롯데손해보험·흥국화재의 PBR 상승은 주가가 아닌 BPS 감소에서 비롯됐다.
 
 ---
 
@@ -86,18 +86,20 @@ python3 code/08_fin_q3.py
 
 # 재무 4: 확정 부채비율 vs 연율화 변동성·MDD 및 시장 급락 구간 비교 -> fig18~fig19 및 fin_q4_*.csv 생성
 python3 code/09_fin_q4.py
+
+# 재무 5: 초기 저PBR(<1) 비중·ROE 양수 수익률 경로·해소/유지 및 로그 분해(별도 추가) -> fig20~fig22 및 fin_q5_*.csv 생성
+python3 code/10_fin_q5.py
 ```
 
 - `.env` 파일 없이 바로 실행하려면 앞에 경로를 붙여 돌린다: `RAW_DATA_DIR=/path/to/stock_csv_results python3 code/01_q1_rank.py`
 - `code/08_fin_q3.py`는 `RAW_DATA_DIR`을 쓰지 않고 `data/processed/sector_map.csv`, `fin_stmt_panel.csv.gz`, `fin_earnings_dates.csv`만 입력으로 사용한다. *(단, 저장소의 `fig15~fig17` 최종 이미지는 `fin_q3_*.csv`를 바탕으로 이중축 제거·기준선·하단 출처 형식으로 별도 재작도한 버전이므로 `code/08_fin_q3.py`를 재실행하면 기존 그래프 형식으로 덮어써진다.)*
-- `code/09_fin_q4.py`는 본 실행에서 `code/03_q3_corr.py`가 생성한 `data/processed/q3_0_daily.csv.gz` 폴백 주가 패널을 사용했다.
-- 재무 5 스크립트는 확정되는 대로 이 아래에 추가한다.
+- `code/09_fin_q4.py`와 `code/10_fin_q5.py`는 본 실행에서 `code/03_q3_corr.py`가 생성한 `data/processed/q3_0_daily.csv.gz` 폴백 주가 패널을 사용했다.
 
 ---
 
 ## 그림 · 코드 · CSV 대응표
 
-모든 스크립트는 `RAW_DATA_DIR/*_history.csv`와 `data/processed/sector_map.csv`(재무 스크립트는 `fin_stmt_panel.csv.gz` 추가; `08_fin_q3.py`는 `RAW_DATA_DIR` 미사용, `09_fin_q4.py`는 본 실행에서 `q3_0_daily.csv.gz` 사용)를 입력으로 읽어 아래 파일들을 생성한다.
+모든 스크립트는 `RAW_DATA_DIR/*_history.csv`와 `data/processed/sector_map.csv`(재무 스크립트는 `fin_stmt_panel.csv.gz` 추가; `08_fin_q3.py`는 `RAW_DATA_DIR` 미사용, `09_fin_q4.py`·`10_fin_q5.py`는 본 실행에서 `q3_0_daily.csv.gz` 사용)를 입력으로 읽어 아래 파일들을 생성한다.
 
 | 그림 번호 | 파일명 | 생성 코드 | 입력·대응 CSV (`data/processed/`) |
 | :--- | :--- | :--- | :--- |
@@ -120,15 +122,16 @@ python3 code/09_fin_q4.py
 | 그림 17 | `figures/fig17_fin_q3_traj_gap.png` | `code/08_fin_q3.py` (CSV 재작도본) | `fin_q3_traj_summary.csv`, `fin_q3_data_audit.csv` |
 | 그림 18 | `figures/fig18_fin_q4_dr_vs_vol.png` | `code/09_fin_q4.py` | `fin_q4_firm_summary.csv`, `fin_q4_corr_stats.csv`, `fin_q4_data_audit.csv` |
 | 그림 19 | `figures/fig19_fin_q4_regime_vol.png` | `code/09_fin_q4.py` | `fin_q4_regime_summary.csv`, `fin_q4_firm_summary.csv`, `fin_q4_sensitivity.csv`, `fin_q4_data_audit.csv` |
-
-*(재무 5 그림 생성 후 아래에 행 추가 예정)*
+| 그림 20 | `figures/fig20_fin_q5_low_pbr_share.png` | `code/10_fin_q5.py` | `fin_q5_firm_summary.csv`, `fin_q5_group_summary.csv`, `fin_q5_data_audit.csv` |
+| 그림 21 | `figures/fig21_fin_q5_cum_paths.png` | `code/10_fin_q5.py` | `fin_q5_cum_paths.csv`, `fin_q5_firm_summary.csv`, `fin_q5_data_audit.csv` |
+| 그림 22 | `figures/fig22_fin_q5_pbr_and_decomp.png` | `code/10_fin_q5.py` | `fin_q5_firm_summary.csv`, `fin_q5_sensitivity.csv`, `fin_q5_data_audit.csv` |
 
 ---
 
 ## 저장한 CSV 파일 목록
 
 - 모든 중간 CSV는 `encoding="utf-8-sig"`, `index=False`(`reset_index()` 적용)로 저장했다.
-- 앞자리 `0`이 사라지지 않도록 다시 읽을 때 `sector_map.csv`·`fin_earnings_all_changes.csv`·`fin_earnings_dates.csv`·`fin_est_only_changes.csv`·`fin_q1_table.csv`·`fin_q2_events.csv`·`fin_q3_events.csv`·`fin_q3_by_firm.csv`·`fin_q4_firm_summary.csv`는 `dtype={"종목코드": str}`, `q1_*.csv`·`q2_corp_actions.csv`·`q3_0_daily.csv.gz`·`q4_0_daily.csv.gz`·`q4_1_signals.csv.gz`·`fin_stmt_panel.csv.gz`는 `dtype={"code": str}`로 읽는다. (용량이 큰 파일이 생기면 `.csv.gz`로 저장)
+- 앞자리 `0`이 사라지지 않도록 다시 읽을 때 `sector_map.csv`·`fin_earnings_all_changes.csv`·`fin_earnings_dates.csv`·`fin_est_only_changes.csv`·`fin_q1_table.csv`·`fin_q2_events.csv`·`fin_q3_events.csv`·`fin_q3_by_firm.csv`·`fin_q4_firm_summary.csv`·`fin_q5_firm_summary.csv`·`fin_q5_cum_paths.csv`는 `dtype={"종목코드": str}`, `q1_*.csv`·`q2_corp_actions.csv`·`q3_0_daily.csv.gz`·`q4_0_daily.csv.gz`·`q4_1_signals.csv.gz`·`fin_stmt_panel.csv.gz`는 `dtype={"code": str}`로 읽는다. (용량이 큰 파일이 생기면 `.csv.gz`로 저장)
 
 | 파일명 (`data/processed/`) | 한 행의 정의 | 열 이름 | 행 수 |
 | :--- | :--- | :--- | :---: |
@@ -188,6 +191,9 @@ python3 code/09_fin_q4.py
 | `fin_q4_corr_stats.csv` | 표본(3종) × 설명변수(3종) × 반응변수(3종) 상관·회귀 1행 | 표본, 종목수, 설명변수, 반응변수, pearson_r, pearson_p, spearman_rho, spearman_p, slope, intercept | 27 |
 | `fin_q4_regime_summary.csv` | 시장 구간(보통·급락) × 부채 그룹(고·저) 요약 1행 | 시장구간, 부채그룹, 거래일수, 관측치수, 시장연율화변동성(%), 일평균수익률(%), 연율화변동성_풀링(%), 연율화변동성_종목평균(%), 하방5%VaR(%), 공시제외_관측치수, 공시제외_일평균(%), 공시제외_변동성(%), 시장차감_변동성(%) | 4 |
 | `fin_q4_sensitivity.csv` | 재무 4 민감도 점검 조건 1개 (내부 확인용 검정 열 포함) | 민감도구분, 거래일수, 고부채_n, 저부채_n, 고부채_변동성(%), 저부채_변동성(%), 변동성격차(%p), 변동성비율(고/저), Levene_p, 고부채_일평균(%), 저부채_일평균(%), 일별평균격차(%p), 대응t_p, MWU_p | 11 |
-
-*(재무 5 CSV 생성 후 아래에 행 추가 예정)*
+| `fin_q5_data_audit.csv` | 재무 5 원자료·복원 검증·저PBR/해소 수·로그 분해 잔차 감사 항목 1개 | item, value | 25 |
+| `fin_q5_firm_summary.csv` | 손해보험 종목 1개 (동일기간 9 + 신규 1, 로그 분해 별도 추가 포함) | 종목코드, 종목명, 업태구분, 거래일수, 시작일, 종료일, 초기결산기, 종료결산기, 초기주기, 종료주기, 역채움일수, 초기종가, 종료종가, 초기PBR, 종료PBR, PBR변화, 초기ROE, 종료ROE, ROE변화, 초기BPS, 종료BPS, 누적수익률, 초기저PBR여부, 초기ROE부호, 2년반뒤상태, 기간중_기준선돌파, 최초돌파일, ln_PBR비율, ln_주가변화, ln_BPS변화, ln_분해잔차, 초기PBR_계산값, 종료PBR_계산값 | 10 |
+| `fin_q5_cum_paths.csv` | 종목 × 거래일 누적수익률 경로 및 확정 재무 1행 | date, 종목코드, 종목명, 업태구분, 초기저PBR여부, 2년반뒤상태, period, freq, close, PBR, ROE, BPS, cum_ret_pct | 5,501 |
+| `fin_q5_group_summary.csv` | 재무 5 그룹(전체·업태·저/고PBR·ROE·해소/유지·별도) 요약 1행 | 그룹, 종목수, 비중_9개사대비(%), 평균_누적수익률(%), 중앙_누적수익률(%), 평균_초기PBR, 평균_종료PBR, 평균_초기ROE(%), 평균_종료ROE(%), 평균_lnPBR(%), 평균_ln주가(%), 평균_lnBPS(%), 종목목록 | 10 |
+| `fin_q5_sensitivity.csv` | 재무 5 민감도 조건 1개 (업태·역채움·주기·PBR대체·기준선·돌파) | 민감도구분, 모집단수, 초기저PBR수, 초기저PBR비중(%), 저PBR_ROE양수수, 해소수, 저PBR내해소비중(%), 유지수, 저PBR평균수익률(%), 저PBR중앙수익률(%), 고PBR평균수익률(%), 비고 | 9 |
 
