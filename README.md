@@ -1,28 +1,39 @@
 # 금융통계 기말 프로젝트 최종 보고서 (손해보험 업종)
 
-- 최종 보고서: `report/report.md`
-- AI 사용 기록: `docs/ai_log.md`
-- 저장소 주소: https://github.com/choi1618-del/2026-financial-stats-project
+- **최종 보고서:** [`report/report.md`](https://github.com/choi1618-del/2026-financial-stats-project)
+- **AI 사용 기록:** `docs/ai_log.md`
+- **저장소 주소:** https://github.com/choi1618-del/2026-financial-stats-project
+
+---
 
 ## 핵심 결론 요약 (질문 9개)
 
-- 공통 1: 약 2년 반 동안 한국 보통주 상위 30위 중 19개(63.3%)가 잔류하고 11개(36.7%)가 교체되었으며(무작위 재배치 기대 0.36개의 53.4배), 전기장비·조선 진입과 화학 이탈, 업종 기준으로는 출판(10종목 이상 기준 전기장비)의 상대 순위 이동이 가장 컸다.
-- 공통 2: 2024-04 말~2026-08 말(경과 28개월, 2025-07 결측·보간 없음, 2025-06→08 2개월 실측 반영) 71개 업종(2,527종목)에서 업종 간 수익률 격차는 모든 지표(누적 VW SD 9.62→85.22%p, 월별 VW SD 7.40→12.82%p 1.73배)에서 확대되었으며, 상위 5개 업종이 전체 분산의 61.29%를 만들었다(손해보험 16위, +87.91%).
-- 공통 3: 2024-04-16~2026-09-01(573거래일, 2025-07 결측·2025-08-01 제외) 71개 업종(2,527종목·2,485쌍)의 전체 평균 쌍별 상관은 0.4117(보통 날 0.2623)이며, 충격일(|Rm| 상위 10%, 0.6764, p<0.001)과 급등일(0.3663)의 초과 동조는 Forbes·Rigobon 보정(발표 이후 추가) 후 사라진 반면(0.1809·0.1957), 급락일만 양(+)의 초과 동조가 남았다(하위 10% 0.3222, 하위 5% 0.4154; 손해보험–은행 0.6096 최고).
-- 공통 4: 기간 내(71개 업종·2,492종목)에서 거래량 급증(직전 20일 평균의 3배 이상, 34,059건)은 가격을 앞서기보다 당일에 함께 움직였으며(당일 +4.72%, 급증 뒤 5·10·20일 평균 +0.58%·+0.77%·+0.80%, 20일 중앙값 -1.76%, 20일 뒤 주가가 오른 비율 43.1%로 평상일 43.6%와 비슷), 급증 기준을 5가지 정의·12개 조합으로 바꿔도 20일 중앙값이 모두 음수(-2.73%에서 -1.23%)여서 결론은 바뀌지 않았다.
-- 재무 1: 기간 내(8종목 583거래일, 인카금융서비스 579거래일, 신규 상장 서울보증보험 2025-03-14 이후 348거래일) 손해보험 보통주 10종목에서 T0 초기 확정 연간 영업이익률(주지표, 중앙값 9.84%)과 누적수익률은 음(-)의 상관(r=-0.6824, p=0.0297; ρ=-0.5636, p=0.0897)을 보인 반면, 동시기 ΔOPM은 강한 양(+)의 상관(r=0.8149, p=0.0041; ρ=0.6364, p=0.0479; 원수·재보험 8종목 r=0.8940, p=0.0027, ρ=0.5476, p=0.1600)을 나타내어 초기 고마진·마진 둔화 그룹(5개사, 평균 +45.96%, 중앙값 +35.94%)보다 초기 저마진·마진 개선 그룹(5개사, 평균 +128.34%, 중앙값 +101.17%)의 수익률이 높았다.
-- 재무 2: 기간 내 손해보험 분기 t* 90건 중 직전일 영업이익 추정치(E)와 ±10거래일 창을 모두 확보한 27건(6개사: Beat 14, Miss 13, Inline 0; GA 2개사 12건·원수·재보험 4개사 15건)의 전 종목 시총가중 시장조정 CAR 격차는 t+0 +0.04%p에서 t+10 +3.99%p(Beat -2.31% vs Miss -6.30%)로 벌어졌으나 전 구간 비유의였고, t+10 격차의 62.7%(2.50%p)는 발표 시점 장세 차이(RawCR 격차 +1.49%p)에서 비롯되었으며, 표 반영일 부근 거래량 중앙값(0.64~0.85배)이 낮아 반영 시차(Reporting Lag) 한계상 10일 내 반응 종료를 특정할 수 없었다.
+- **공통 1:** 약 2년 반 동안 한국 보통주 상위 30위 중 19개(63.3%)가 잔류하고 11개(36.7%)가 교체되었으며(무작위 재배치 기대 0.36개의 53.4배), 전기장비·조선 진입과 화학 이탈, 업종 기준으로는 출판(10종목 이상 기준 전기장비)의 상대 순위 이동이 가장 컸다.
 
-- 재무 3: (작성 예정)
-- 재무 4: (작성 예정)
-- 재무 5: (작성 예정)
+- **공통 2:** 2024-04 말~2026-08 말(경과 28개월, 2025-07 결측·보간 없음, 2025-06→08 2개월 실측 반영) 71개 업종(2,527종목)에서 업종 간 수익률 격차는 모든 지표(누적 VW SD 9.62→85.22%p, 월별 VW SD 7.40→12.82%p 1.73배)에서 확대되었으며, 상위 5개 업종이 전체 분산의 61.29%를 만들었다(손해보험 16위, +87.91%).
+
+- **공통 3:** 2024-04-16~2026-09-01(573거래일, 2025-07 결측·2025-08-01 제외) 71개 업종(2,527종목·2,485쌍)의 전체 평균 쌍별 상관은 0.4117(보통 날 0.2623)이며, 충격일(|Rm| 상위 10%, 0.6764, p<0.001)과 급등일(0.3663)의 초과 동조는 Forbes·Rigobon 보정(발표 이후 추가) 후 사라진 반면(0.1809·0.1957), 급락일만 양(+)의 초과 동조가 남았다(하위 10% 0.3222, 하위 5% 0.4154; 손해보험–은행 0.6096 최고).
+
+- **공통 4:** 기간 내(71개 업종·2,492종목)에서 거래량 급증(직전 20일 평균의 3배 이상, 34,059건)은 가격을 앞서기보다 당일에 함께 움직였으며(당일 +4.72%, 급증 뒤 5·10·20일 평균 +0.58%·+0.77%·+0.80%, 20일 중앙값 -1.76%, 20일 뒤 주가가 오른 비율 43.1%로 평상일 43.6%와 비슷), 급증 기준을 5가지 정의·12개 조합으로 바꿔도 20일 중앙값이 모두 음수(-2.73%에서 -1.23%)여서 결론은 바뀌지 않았다.
+
+- **재무 1:** 기간 내(8종목 583거래일, 인카금융서비스 579거래일, 신규 상장 서울보증보험 2025-03-14 이후 348거래일) 손해보험 보통주 10종목에서 T0 초기 확정 연간 영업이익률(주지표, 중앙값 9.84%)과 누적수익률은 음(-)의 상관(r=-0.6824, p=0.0297; ρ=-0.5636, p=0.0897)을 보인 반면, 동시기 ΔOPM은 강한 양(+)의 상관(r=0.8149, p=0.0041; ρ=0.6364, p=0.0479; 원수·재보험 8종목 r=0.8940, p=0.0027, ρ=0.5476, p=0.1600)을 나타내어 초기 고마진·마진 둔화 그룹(5개사, 평균 +45.96%, 중앙값 +35.94%)보다 초기 저마진·마진 개선 그룹(5개사, 평균 +128.34%, 중앙값 +101.17%)의 수익률이 높았다.
+
+- **재무 2:** 2024-04-15~2026-09-02 손해보험 분기 t* 90건 중 직전일 영업이익 추정치(E)와 ±10거래일 창을 모두 확보한 27건(6개사: Beat 14, Miss 13, Inline 0; GA 2개사 12건·원수·재보험 4개사 15건)의 시장조정 CAR(기준 시장수익률 R_m: 보통주 2,537사 시총가중) 격차는 t+0 +0.04%p에서 t+10 +3.99%p(Beat -2.31% vs Miss -6.30%, Welch p=0.1279, MWU p=0.1204)로 벌어졌으나 전 구간 비유의였고, t+10 격차의 62.7%(2.50%p)는 발표 시점 장세 차이(RawCR 격차 +1.49%p)에서 비롯되었으며, 표 반영일 부근 거래량 중앙값(0.64~0.85배)이 낮아 반영 시차(Reporting Lag) 한계상 10일 내 반응 종료를 특정할 수 없었다.
+
+- **재무 3:** 손해보험 분기 t* 90건 중 발표 전 추정치(E) 이력을 확보한 6개사 35건(Beat 19, Miss 16, Inline 0; GA 2개사 17건·원수·재보험 4개사 18건) 기준 평균 MAPE는 35.49%(중앙값 MedAPE 13.33%), 평균 MPE는 +9.94%(중앙값 +0.64%), 평균 ΔAPE는 -1.98%p였다. 단일 분기 극단치인 현대해상(n=1, MAPE 251.72%, MPE -251.72%)을 제외하면 다수 분기(n≥3) 기준 에이플러스에셋(n=9, MAPE 69.72%, Beat 8/Miss 1)의 오차가 가장 컸고 삼성화재(n=9, MAPE 6.54%, MedAPE 3.53%, 평균 수정 4.33회, ΔAPE -3.91%p)가 가장 정확했으며, 오차 상위 5건은 모두 발표 전 수정 0회였고 분기별 방향 반전(2024.03·06 전원 상회 → 2024.12·2025.09 전원 하회) 및 유형별 부호 반전(GA MPE +37.32% vs 원수·재보험 -15.92%)이 확인돼 일관된 업종 전체 편향으로 보기 어려웠다.
+
+- **재무 4:** (작성 예정)
+
+- **재무 5:** (작성 예정)
+
+---
 
 ## 실행 방법
 
 ### 1. 저장소 내려받기 및 패키지 설치
 
 ```bash
-git clone https://github.com/choi1618-del/2026-financial-stats-project.git
+git clone [https://github.com/choi1618-del/2026-financial-stats-project.git](https://github.com/choi1618-del/2026-financial-stats-project.git)
 cd 2026-financial-stats-project
 python3 -m pip install -r requirements.txt
 ```
@@ -66,14 +77,23 @@ python3 code/05_fin_earnings_dates.py
 
 # 재무 1: 초기 연간 OPM·동시기 ΔOPM vs 누적수익률 -> fig09~fig11 및 fin_q1_*.csv 생성
 python3 code/06_fin_q1.py
+
+# 재무 2: 분기 실적 발표 전후(t-10~t+10) 시장조정 CAR · 시차 진단 -> fig12~fig14 및 fin_q2_*.csv 생성
+python3 code/07_fin_q2.py
+
+# 재무 3: 분기 영업이익 추정 오차 분포 · 발표 전 60일 수정 궤적 · 방향 쏠림 -> fig15~fig17 및 fin_q3_*.csv 생성
+python3 code/08_fin_q3.py
 ```
 
 - `.env` 파일 없이 바로 실행하려면 앞에 경로를 붙여 돌린다: `RAW_DATA_DIR=/path/to/stock_csv_results python3 code/01_q1_rank.py`
-- 재무 2~재무 5 스크립트는 확정되는 대로 이 아래에 순서대로 추가한다.
+- `code/08_fin_q3.py`는 `RAW_DATA_DIR`을 쓰지 않고 `data/processed/sector_map.csv`, `fin_stmt_panel.csv.gz`, `fin_earnings_dates.csv`만 입력으로 사용한다. *(단, 저장소의 `fig15~fig17` 최종 이미지는 `fin_q3_*.csv`를 바탕으로 이중축 제거·기준선·하단 출처 형식으로 별도 재작도한 버전이므로 `code/08_fin_q3.py`를 재실행하면 기존 그래프 형식으로 덮어써진다.)*
+- 재무 4~재무 5 스크립트는 확정되는 대로 이 아래에 순서대로 추가한다.
+
+---
 
 ## 그림 · 코드 · CSV 대응표
 
-모든 스크립트는 `RAW_DATA_DIR/*_history.csv`와 `data/processed/sector_map.csv`(재무 스크립트는 `fin_stmt_panel.csv.gz` 추가)를 입력으로 읽어 아래 파일들을 생성한다.
+모든 스크립트는 `RAW_DATA_DIR/*_history.csv`와 `data/processed/sector_map.csv`(재무 스크립트는 `fin_stmt_panel.csv.gz` 추가; `08_fin_q3.py`는 `RAW_DATA_DIR` 미사용)를 입력으로 읽어 아래 파일들을 생성한다.
 
 | 그림 번호 | 파일명 | 생성 코드 | 입력·대응 CSV (`data/processed/`) |
 | :--- | :--- | :--- | :--- |
@@ -88,55 +108,75 @@ python3 code/06_fin_q1.py
 | 그림 9 | `figures/fig09_fin_q1_init_vs_ret.png` | `code/06_fin_q1.py` | `fin_q1_table.csv`, `fin_q1_stats.csv`, `fin_q1_data_audit.csv` |
 | 그림 10 | `figures/fig10_fin_q1_delta_vs_ret.png` | `code/06_fin_q1.py` | `fin_q1_table.csv`, `fin_q1_stats.csv`, `fin_q1_data_audit.csv` |
 | 그림 11 | `figures/fig11_fin_q1_quadrant_bar.png` | `code/06_fin_q1.py` | `fin_q1_table.csv`, `fin_q1_data_audit.csv` |
+| 그림 12 | `figures/fig12_fin_q2_car_curve.png` | `code/07_fin_q2.py` | `fin_q2_curves.csv`, `fin_q2_events.csv`, `fin_q2_data_audit.csv` |
+| 그림 13 | `figures/fig13_fin_q2_beat_miss_gap.png` | `code/07_fin_q2.py` | `fin_q2_speed.csv`, `fin_q2_data_audit.csv` |
+| 그림 14 | `figures/fig14_fin_q2_lag_diag.png` | `code/07_fin_q2.py` | `fin_q2_lag_diag.csv`, `fin_q2_data_audit.csv` |
+| 그림 15 | `figures/fig15_fin_q3_firm_errors.png` | `code/08_fin_q3.py` (CSV 재작도본) | `fin_q3_by_firm.csv`, `fin_q3_data_audit.csv` |
+| 그림 16 | `figures/fig16_fin_q3_qtr_bias.png` | `code/08_fin_q3.py` (CSV 재작도본) | `fin_q3_by_qtr.csv`, `fin_q3_data_audit.csv` |
+| 그림 17 | `figures/fig17_fin_q3_traj_gap.png` | `code/08_fin_q3.py` (CSV 재작도본) | `fin_q3_traj_summary.csv`, `fin_q3_data_audit.csv` |
 
-*(재무 2~재무 5 그림 생성 후 아래에 행 추가 예정)*
+*(재무 4~재무 5 그림 생성 후 아래에 행 추가 예정)*
+
+---
 
 ## 저장한 CSV 파일 목록
 
 - 모든 중간 CSV는 `encoding="utf-8-sig"`, `index=False`(`reset_index()` 적용)로 저장했다.
-- 앞자리 0이 사라지지 않도록 다시 읽을 때 `sector_map.csv`·`fin_earnings_all_changes.csv`·`fin_earnings_dates.csv`·`fin_est_only_changes.csv`·`fin_q1_table.csv`는 `dtype={"종목코드": str}`, `q1_*.csv`·`q2_corp_actions.csv`·`q3_0_daily.csv.gz`·`q4_0_daily.csv.gz`·`q4_1_signals.csv.gz`·`fin_stmt_panel.csv.gz`는 `dtype={"code": str}`로 읽는다. (용량이 큰 파일이 생기면 `.csv.gz`로 저장)
+- 앞자리 `0`이 사라지지 않도록 다시 읽을 때 `sector_map.csv`·`fin_earnings_all_changes.csv`·`fin_earnings_dates.csv`·`fin_est_only_changes.csv`·`fin_q1_table.csv`·`fin_q2_events.csv`·`fin_q3_events.csv`·`fin_q3_by_firm.csv`는 `dtype={"종목코드": str}`, `q1_*.csv`·`q2_corp_actions.csv`·`q3_0_daily.csv.gz`·`q4_0_daily.csv.gz`·`q4_1_signals.csv.gz`·`fin_stmt_panel.csv.gz`는 `dtype={"code": str}`로 읽는다. (용량이 큰 파일이 생기면 `.csv.gz`로 저장)
 
 | 파일명 (`data/processed/`) | 한 행의 정의 | 열 이름 | 행 수 |
 | :--- | :--- | :--- | :---: |
-| `sector_map.csv` | 종목코드 1개의 현재 기준 업종 매핑 | `종목코드`, `종목명`, `업종명` | 3,515 |
-| `q1_data_audit.csv` | 공통 1 원자료 로드·필터·기준선 감사 항목 1개 | `item`, `value` | 32 |
-| `q1_top30_start.csv` | 출발 시점(2024-04-15) 시총 상위 30위 종목 1개 | `code`, `name`, `sector`, `r0`, `r1`, `rank_diff`, `log_diff`, `mcap0_tril`, `mcap1_tril`, `status` | 30 |
-| `q1_top30_entered.csv` | 마감 시점(2026-09-01) 상위 30위 신규 진입 종목 1개 | `code`, `name`, `sector`, `r0`, `r1`, `rank_diff`, `log_diff`, `mcap0_tril`, `mcap1_tril`, `is_ipo` | 11 |
-| `q1_sector_turnover.csv` | 상위 30위 진입·이탈이 1건 이상 발생한 업종 1개 | `sector`, `in_cnt`, `out_cnt`, `net`, `in_names`, `out_names` | 15 |
-| `q1_sector_moves.csv` | 양쪽 시점 존재·매핑 종목이 5개 이상인 업종 1개 | `sector`, `cnt`, `log_abs_med`, `log_dir_med`, `w_log_move`, `abs_med`, `abs_mean`, `mcap0_sum_tril`, `mcap1_sum_tril`, `sec_r0`, `sec_r1`, `sec_rank_diff` | 67 |
-| `q1_sensitivity.csv` | 정의를 하나 바꾼 민감도 점검 케이스 1개 | `check_item`, `baseline_setting`, `alt_setting`, `metric`, `value` | 6 |
-| `q2_data_audit.csv` | 공통 2 원자료 로드·필터·결측월(2025-07)·기준선 감사 항목 1개 | `item`, `value` | 24 |
-| `q2_corp_actions.csv` | 기업 이벤트 보정(1.4/0.7) 적용 종목×월 1건 | `ym`, `elapsed_m`, `code`, `name`, `sector`, `price_ratio`, `share_ratio`, `raw_ret_pct`, `adj_ret_pct` | 422 |
-| `q2_1_monthly.csv` | 관측 월 × 업종 1개 (28개 관측월 × 71업종) | `ym`, `elapsed_m`, `sector`, `n_stocks_m`, `ret_vw_pct`, `ret_ew_pct`, `cum_vw_pct`, `cum_ew_pct`, `cum_rel_mkt_pct`, `cum_log_pct` | 1,988 |
-| `q2_2_dispersion.csv` | 관측 구간 1개 (2025-08은 2개월 실측, `mon_*`는 NaN) | `t_cum`, `elapsed_m`, `ym`, `mkt_cum_pct`, `cum_var_vw`, `cum_sd_vw`, `cum_iqr_vw`, `cum_range_vw`, `cum_sd_ew`, `cum_iqr_ew`, `cum_sd_rel_mkt`, `cum_sd_log`, `rw_base_log_sd`, `interval_sd_vw`, `mon_sd_vw`, `mon_iqr_vw`, `mon_sd_ew`, `mon_iqr_ew`, `mon_sd_log` | 27 |
-| `q2_3_sector_summary.csv` | 최종 시점 업종 1개 | `rank_end`, `sector`, `n_stocks`, `cum_vw_pct`, `cum_ew_pct`, `vw_ew_diff`, `cum_log_pct`, `cagr_pct` | 71 |
-| `q2_4_topk_contrib.csv` | 상위·하위 제외 업종 수 k 1개 | `k`, `removed_top_sector`, `top_ret_pct`, `var_red_top_pct`, `removed_bot_sector`, `bot_ret_pct`, `var_red_bot_pct` | 15 |
-| `q2_5_sensitivity.csv` | 정의 변경 및 추세 검정 지표 1개 | `metric`, `label`, `n_pts`, `first_6m`, `last_6m`, `diff_6m`, `ratio_6m`, `half1`, `half2`, `spearman_rho`, `spearman_p`, `ols_slope_pm`, `ols_p` | 8 |
-| `q3_0_daily.csv.gz` | 공통 3 필터 통과 종목×거래일 1건 (약 25 MB, `.gitignore` 제외·로컬 생성) | `date`, `code`, `name`, `sector`, `close`, `mktcap`, `mcap_prev`, `gap_days`, `ret` | 로컬 생성 |
-| `q3_data_audit.csv` | 공통 3 원자료 로드·필터·공백일·FR 보정 감사 항목 1개 | `item`, `value` | 27 |
-| `q3_1_sector_daily.csv` | 거래일 1개 (시장 수익률·국면 플래그·71업종 원/시장차감 수익률) | `date`, `mkt_ret_pct`, `abs_mkt_ret_pct`, `is_shock_10`, `is_crash_10`, `is_surge_10`, `is_crash_05`, `is_surge_05`, `raw_<업종명>`(71), `ex_<업종명>`(71) | 573 |
-| `q3_2_corr_pairs.csv` | 전체 기간 업종 쌍 1개 (71×70/2) | `sector_a`, `sector_b`, `corr_raw_pearson`, `corr_raw_spearman`, `corr_ex_mkt`, `corr_ew` | 2,485 |
-| `q3_3_rolling_corr.csv` | 롤링 기준 거래일 1개 (60일·20일 비교) | `date`, `roll60_raw`, `roll60_raw_sp`, `roll60_ex_mkt`, `roll60_pc1_pct`, `roll60_k_eff`, `roll20_raw`, `roll20_raw_sp`, `roll20_ex_mkt`, `roll20_k_eff` | 514 |
-| `q3_3_quarter_corr.csv` | 비겹침 연도-분기 1개 (15거래일 이상) | `quarter`, `n_days`, `k_eff`, `first_date`, `last_date`, `mkt_ret_cum_pct`, `mkt_vol_ann`, `corr_raw_mean`, `corr_raw_med`, `corr_raw_sp`, `corr_ex_mean`, `pc1_pct` | 10 |
-| `q3_4_regime_compare.csv` | 시장 국면 1개 (보통·유사변동·충격·급락·급등·극단 5%) | `regime`, `n_days`, `k_eff`, `mkt_ret_mean`, `mkt_abs_mean`, `corr_raw`, `corr_raw_sp`, `med_raw`, `pos_pair_pct`, `pc1_pct`, `corr_ex_mkt`, `corr_ew`, `boot_ci_95`, `p_val_raw`, `p_val_ex` | 7 |
-| `q3_5_boot_dist.csv` | 보통일 무작위 추출 시뮬레이션 1회 (시드 2026) | `sim_id`, `boot_shock_raw`, `boot_shock_ex`, `boot_crash_raw`, `boot_crash_ex` | 1,000 |
-| `q3_6_rolling_sensitivity.csv` | 롤링 창 길이 민감도 비교 지표×창 길이 1개 | `series`, `window`, `n_dates`, `mean`, `sd`, `min`, `min_date`, `max`, `max_date`, `range_width`, `corr_60_vs_20` | 6 |
-| `q3_7_forbes_rigobon.csv` | Forbes·Rigobon 변동성 보정 비교 쌍 1개 | `role`, `comparison`, `n_hi`, `n_lo`, `k_eff_hi`, `k_eff_lo`, `var_hi`, `var_lo`, `delta`, `rho_hi_pearson`, `rho_hi_spearman`, `rho_lo_pearson`, `fr_pair_mean`, `fr_on_mean`, `diff_raw`, `diff_after_fr`, `note` | 7 |
-| `q4_0_daily.csv.gz` | 공통 4 필터 통과 종목×거래일 1건 (약 35.7 MB, `.gitignore` 제외·로컬 생성) | `date`, `code`, `name`, `sector`, `close`, `vol`, `mktcap`, `gap_days`, `ret_capped`, `adj_idx`, `is_corp_event`, `is_bad_path` | 로컬 생성 |
-| `q4_1_signals.csv.gz` | [t-5, t+20] 충족 유효 거래일 표본 1건 (약 90.8 MB, `.gitignore` 제외·로컬 생성) | `date`, `quarter`, `code`, `sector`, `vol_ratio20`, `ret_pre5`, `ret_d0`, `fwd_5d`, `fwd_10d`, `fwd_20d`, `car_5d`, `car_10d`, `car_20d`, `trig_base_3x`, `trig_alt_2x`, `trig_alt_5x`, `trig_z60_3`, `trig_to_3x` | 로컬 생성 |
-| `q4_data_audit.csv` | 공통 4 원자료 로드·필터·공백·이상치·급증 건수 감사 항목 1개 | `item`, `value` | 19 |
-| `q4_2_def_summary.csv` | 급증 정의 1개 (5종 + 평상일 기준선, 일별 NW 검정 포함) | `def_id`, `definition`, `n_events`, `n_dates`, `pre5_mean`, `d0_mean`, `fwd5_mean`, `fwd10_mean`, `fwd20_mean`, `fwd5_med`, `fwd10_med`, `fwd20_med`, `car5_mean`, `car10_mean`, `car20_mean`, `car20_med`, `car20_date_mean`, `car20_nw_t`, `car20_nw_p`, `win20_pct`, `car20_win_pct` | 6 |
-| `q4_3_dir_summary.csv` | 당일(t=0) 주가 방향 1개 (전체·상승·하락·보합·평상일) | `direction`, `n_events`, `n_dates`, `pre5_mean`, `d0_mean`, `fwd5_mean`, `fwd10_mean`, `fwd20_mean`, `fwd5_med`, `fwd10_med`, `fwd20_med`, `car5_mean`, `car10_mean`, `car20_mean`, `car20_med`, `car20_date_mean`, `car20_nw_t`, `car20_nw_p`, `win20_pct`, `car20_win_pct` | 5 |
-| `q4_4_sector_summary.csv` | 업종 1개 (기본 급증 20건 이상, 사후 20일 CAR 순) | `sector`, `n_events`, `n_dates`, `pre5_mean`, `d0_mean`, `fwd5_mean`, `fwd10_mean`, `fwd20_mean`, `fwd5_med`, `fwd10_med`, `fwd20_med`, `car5_mean`, `car10_mean`, `car20_mean`, `car20_med`, `car20_date_mean`, `car20_nw_t`, `car20_nw_p`, `win20_pct`, `car20_win_pct`, `rank_car20` | 71 |
-| `q4_5_interactive_agg.csv` | 업종×분기×방향×정의 집계 1개 (조건별 합계 집계) | `sector`, `quarter`, `dir`, `n`, `pre5`, `d0`, `f5`, `f10`, `f20`, `c5`, `c10`, `c20`, `w20`, `def_id` | 8,324 |
-| `q4_6_kc_sensitivity.csv` | 이동평균 창(k)×배수(c) 조합 1개 (4×3=12조합 민감도) | `k_days`, `c_mult`, `n_events`, `n_dates`, `pre5_mean`, `d0_mean`, `fwd5_mean`, `fwd10_mean`, `fwd20_mean`, `fwd5_med`, `fwd10_med`, `fwd20_med`, `car5_mean`, `car10_mean`, `car20_mean`, `car20_med`, `car20_date_mean`, `car20_nw_t`, `car20_nw_p`, `win20_pct`, `car20_win_pct` | 12 |
-| `fin_stmt_panel.csv.gz` | 종목×거래일×주기(Y/Q)×결산기 기업실적분석표 1행 (`&#40;E&#41;` 복원본, 약 196 KB) | `date`, `code`, `name`, `freq`, `period`, `is_est`, `매출액`, `영업이익`, `당기순이익`, `영업이익률`, `ROE`, `부채비율`, `EPS`, `PER`, `BPS`, `PBR`, `주당배당금`, `배당수익률`, `배당성향` | 55,737 |
-| `fin_earnings_audit.csv` | 실적표 파싱 복원 및 변경일 탐지 감사 요약 1건 | `start_date`, `end_date`, `n_trade_days`, `n_stocks`, `panel_rows`, `panel_cols`, `dup_key_rows`, `read_fail`, `no_table`, `colspan_fallback`, `strong_but_not_est`, `is_est_1_before_20250801`, `is_est_1_after_20250801`, `actual_future_period_gt`, `actual_future_period_ge_with_val`, `total_actual_change_days`, `adopted_t_star`, `est_to_actual_days`, `new_actual_days`, `filled_empty_days`, `existing_update_days`, `est_only_change_days` | 1 |
-| `fin_earnings_all_changes.csv` | 확정 실적표(`is_est=0`)가 전일 대비 바뀐 종목×거래일 1건 | `종목코드`, `종목명`, `변경일`, `직전거래일`, `공백일수`, `공백재개(>10일)`, `유형`, `신규확정결산기`, `추정→확정결산기`, `빈추가결산기`, `수정결산기`, `수정항목`, `Q포함`, `Y포함`, `미래결산기경고`, `채택_t*` | 104 |
-| `fin_earnings_dates.csv` | 채택된 실적 발표일(`t*`: 추정→확정전환 89건 + 신규확정등장 1건) 1건 | `종목코드`, `종목명`, `변경일`, `직전거래일`, `공백일수`, `공백재개(>10일)`, `유형`, `신규확정결산기`, `추정→확정결산기`, `빈추가결산기`, `수정결산기`, `수정항목`, `Q포함`, `Y포함`, `미래결산기경고`, `채택_t*` | 90 |
-| `fin_est_only_changes.csv` | 확정 실적은 그대로고 추정치 `(E)`만 바뀐 종목×거래일 1건 | `종목코드`, `종목명`, `변경일`, `직전거래일`, `공백일수` | 197 |
-| `fin_q1_data_audit.csv` | 재무 1 원자료·복원 패널·자본이벤트 보정·중앙값 감사 항목 1개 | `item`, `value` | 17 |
-| `fin_q1_table.csv` | 손해보험 보통주 종목 1개 (초기·최종 OPM, 변화폭, 누적수익률, 4분면) | `종목코드`, `종목명`, `유형`, `관측시작일`, `관측종료일`, `관측거래일수`, `초기결산기`, `최종결산기`, `초기OPM(%)`, `최종OPM(%)`, `OPM변화(%p)`, `평균OPM_보조(%)`, `누적수익률(%)`, `그룹구분` | 10 |
-| `fin_q1_stats.csv` | 표본(전체 10·원수재보험 8) × 설명변수 상관·회귀 통계 1행 | `표본`, `설명변수`, `pearson_r`, `pearson_p`, `spearman_rho`, `spearman_p`, `slope`, `intercept` | 6 |
+| `sector_map.csv` | 종목코드 1개의 현재 기준 업종 매핑 | 종목코드, 종목명, 업종명 | 3,515 |
+| `q1_data_audit.csv` | 공통 1 원자료 로드·필터·기준선 감사 항목 1개 | item, value | 32 |
+| `q1_top30_start.csv` | 출발 시점(2024-04-15) 시총 상위 30위 종목 1개 | code, name, sector, r0, r1, rank_diff, log_diff, mcap0_tril, mcap1_tril, status | 30 |
+| `q1_top30_entered.csv` | 마감 시점(2026-09-01) 상위 30위 신규 진입 종목 1개 | code, name, sector, r0, r1, rank_diff, log_diff, mcap0_tril, mcap1_tril, is_ipo | 11 |
+| `q1_sector_turnover.csv` | 상위 30위 진입·이탈이 1건 이상 발생한 업종 1개 | sector, in_cnt, out_cnt, net, in_names, out_names | 15 |
+| `q1_sector_moves.csv` | 양쪽 시점 존재·매핑 종목이 5개 이상인 업종 1개 | sector, cnt, log_abs_med, log_dir_med, w_log_move, abs_med, abs_mean, mcap0_sum_tril, mcap1_sum_tril, sec_r0, sec_r1, sec_rank_diff | 67 |
+| `q1_sensitivity.csv` | 정의를 하나 바꾼 민감도 점검 케이스 1개 | check_item, baseline_setting, alt_setting, metric, value | 6 |
+| `q2_data_audit.csv` | 공통 2 원자료 로드·필터·결측월(2025-07)·기준선 감사 항목 1개 | item, value | 24 |
+| `q2_corp_actions.csv` | 기업 이벤트 보정(1.4/0.7) 적용 종목×월 1건 | ym, elapsed_m, code, name, sector, price_ratio, share_ratio, raw_ret_pct, adj_ret_pct | 422 |
+| `q2_1_monthly.csv` | 관측 월 × 업종 1개 (28개 관측월 × 71업종) | ym, elapsed_m, sector, n_stocks_m, ret_vw_pct, ret_ew_pct, cum_vw_pct, cum_ew_pct, cum_rel_mkt_pct, cum_log_pct | 1,988 |
+| `q2_2_dispersion.csv` | 관측 구간 1개 (2025-08은 2개월 실측, `mon_*`는 NaN) | t_cum, elapsed_m, ym, mkt_cum_pct, cum_var_vw, cum_sd_vw, cum_iqr_vw, cum_range_vw, cum_sd_ew, cum_iqr_ew, cum_sd_rel_mkt, cum_sd_log, rw_base_log_sd, interval_sd_vw, mon_sd_vw, mon_iqr_vw, mon_sd_ew, mon_iqr_ew, mon_sd_log | 27 |
+| `q2_3_sector_summary.csv` | 최종 시점 업종 1개 | rank_end, sector, n_stocks, cum_vw_pct, cum_ew_pct, vw_ew_diff, cum_log_pct, cagr_pct | 71 |
+| `q2_4_topk_contrib.csv` | 상위·하위 제외 업종 수 k 1개 | k, removed_top_sector, top_ret_pct, var_red_top_pct, removed_bot_sector, bot_ret_pct, var_red_bot_pct | 15 |
+| `q2_5_sensitivity.csv` | 정의 변경 및 추세 검정 지표 1개 | metric, label, n_pts, first_6m, last_6m, diff_6m, ratio_6m, half1, half2, spearman_rho, spearman_p, ols_slope_pm, ols_p | 8 |
+| `q3_0_daily.csv.gz` | 공통 3 필터 통과 종목×거래일 1건 (약 25 MB, `.gitignore` 제외·로컬 생성) | date, code, name, sector, close, mktcap, mcap_prev, gap_days, ret | 로컬 생성 |
+| `q3_data_audit.csv` | 공통 3 원자료 로드·필터·공백일·FR 보정 감사 항목 1개 | item, value | 27 |
+| `q3_1_sector_daily.csv` | 거래일 1개 (시장 수익률·국면 플래그·71업종 원/시장차감 수익률) | date, mkt_ret_pct, abs_mkt_ret_pct, is_shock_10, is_crash_10, is_surge_10, is_crash_05, is_surge_05, raw_<업종명>(71), ex_<업종명>(71) | 573 |
+| `q3_2_corr_pairs.csv` | 전체 기간 업종 쌍 1개 (71×70/2) | sector_a, sector_b, corr_raw_pearson, corr_raw_spearman, corr_ex_mkt, corr_ew | 2,485 |
+| `q3_3_rolling_corr.csv` | 롤링 기준 거래일 1개 (60일·20일 비교) | date, roll60_raw, roll60_raw_sp, roll60_ex_mkt, roll60_pc1_pct, roll60_k_eff, roll20_raw, roll20_raw_sp, roll20_ex_mkt, roll20_k_eff | 514 |
+| `q3_3_quarter_corr.csv` | 비겹침 연도-분기 1개 (15거래일 이상) | quarter, n_days, k_eff, first_date, last_date, mkt_ret_cum_pct, mkt_vol_ann, corr_raw_mean, corr_raw_med, corr_raw_sp, corr_ex_mean, pc1_pct | 10 |
+| `q3_4_regime_compare.csv` | 시장 국면 1개 (보통·유사변동·충격·급락·급등·극단 5%) | regime, n_days, k_eff, mkt_ret_mean, mkt_abs_mean, corr_raw, corr_raw_sp, med_raw, pos_pair_pct, pc1_pct, corr_ex_mkt, corr_ew, boot_ci_95, p_val_raw, p_val_ex | 7 |
+| `q3_5_boot_dist.csv` | 보통일 무작위 추출 시뮬레이션 1회 (시드 2026) | sim_id, boot_shock_raw, boot_shock_ex, boot_crash_raw, boot_crash_ex | 1,000 |
+| `q3_6_rolling_sensitivity.csv` | 롤링 창 길이 민감도 비교 지표×창 길이 1개 | series, window, n_dates, mean, sd, min, min_date, max, max_date, range_width, corr_60_vs_20 | 6 |
+| `q3_7_forbes_rigobon.csv` | Forbes·Rigobon 변동성 보정 비교 쌍 1개 | role, comparison, n_hi, n_lo, k_eff_hi, k_eff_lo, var_hi, var_lo, delta, rho_hi_pearson, rho_hi_spearman, rho_lo_pearson, fr_pair_mean, fr_on_mean, diff_raw, diff_after_fr, note | 7 |
+| `q4_0_daily.csv.gz` | 공통 4 필터 통과 종목×거래일 1건 (약 35.7 MB, `.gitignore` 제외·로컬 생성) | date, code, name, sector, close, vol, mktcap, gap_days, ret_capped, adj_idx, is_corp_event, is_bad_path | 로컬 생성 |
+| `q4_1_signals.csv.gz` | `[t-5, t+20]` 충족 유효 거래일 표본 1건 (약 90.8 MB, `.gitignore` 제외·로컬 생성) | date, quarter, code, sector, vol_ratio20, ret_pre5, ret_d0, fwd_5d, fwd_10d, fwd_20d, car_5d, car_10d, car_20d, trig_base_3x, trig_alt_2x, trig_alt_5x, trig_z60_3, trig_to_3x | 로컬 생성 |
+| `q4_data_audit.csv` | 공통 4 원자료 로드·필터·공백·이상치·급증 건수 감사 항목 1개 | item, value | 19 |
+| `q4_2_def_summary.csv` | 급증 정의 1개 (5종 + 평상일 기준선, 일별 NW 검정 포함) | def_id, definition, n_events, n_dates, pre5_mean, d0_mean, fwd5_mean, fwd10_mean, fwd20_mean, fwd5_med, fwd10_med, fwd20_med, car5_mean, car10_mean, car20_mean, car20_med, car20_date_mean, car20_nw_t, car20_nw_p, win20_pct, car20_win_pct | 6 |
+| `q4_3_dir_summary.csv` | 당일(`t=0`) 주가 방향 1개 (전체·상승·하락·보합·평상일) | direction, n_events, n_dates, pre5_mean, d0_mean, fwd5_mean, fwd10_mean, fwd20_mean, fwd5_med, fwd10_med, fwd20_med, car5_mean, car10_mean, car20_mean, car20_med, car20_date_mean, car20_nw_t, car20_nw_p, win20_pct, car20_win_pct | 5 |
+| `q4_4_sector_summary.csv` | 업종 1개 (기본 급증 20건 이상, 사후 20일 CAR 순) | sector, n_events, n_dates, pre5_mean, d0_mean, fwd5_mean, fwd10_mean, fwd20_mean, fwd5_med, fwd10_med, fwd20_med, car5_mean, car10_mean, car20_mean, car20_med, car20_date_mean, car20_nw_t, car20_nw_p, win20_pct, car20_win_pct, rank_car20 | 71 |
+| `q4_5_interactive_agg.csv` | 업종×분기×방향×정의 집계 1개 (조건별 합계 집계) | sector, quarter, dir, n, pre5, d0, f5, f10, f20, c5, c10, c20, w20, def_id | 8,324 |
+| `q4_6_kc_sensitivity.csv` | 이동평균 창(k)×배수(c) 조합 1개 (4×3=12조합 민감도) | k_days, c_mult, n_events, n_dates, pre5_mean, d0_mean, fwd5_mean, fwd10_mean, fwd20_mean, fwd5_med, fwd10_med, fwd20_med, car5_mean, car10_mean, car20_mean, car20_med, car20_date_mean, car20_nw_t, car20_nw_p, win20_pct, car20_win_pct | 12 |
+| `fin_stmt_panel.csv.gz` | 종목×거래일×주기(Y/Q)×결산기 기업실적분석표 1행 (`&#40;E&#41;` 복원본, 약 196 KB) | date, code, name, freq, period, is_est, 매출액, 영업이익, 당기순이익, 영업이익률, ROE, 부채비율, EPS, PER, BPS, PBR, 주당배당금, 배당수익률, 배당성향 | 55,737 |
+| `fin_earnings_audit.csv` | 실적표 파싱 복원 및 변경일 탐지 감사 요약 1건 | start_date, end_date, n_trade_days, n_stocks, panel_rows, panel_cols, dup_key_rows, read_fail, no_table, colspan_fallback, strong_but_not_est, is_est_1_before_20250801, is_est_1_after_20250801, actual_future_period_gt, actual_future_period_ge_with_val, total_actual_change_days, adopted_t_star, est_to_actual_days, new_actual_days, filled_empty_days, existing_update_days, est_only_change_days | 1 |
+| `fin_earnings_all_changes.csv` | 확정 실적표(`is_est=0`)가 전일 대비 바뀐 종목×거래일 1건 | 종목코드, 종목명, 변경일, 직전거래일, 공백일수, 공백재개(>10일), 유형, 신규확정결산기, 추정→확정결산기, 빈추가결산기, 수정결산기, 수정항목, Q포함, Y포함, 미래결산기경고, 채택_t* | 104 |
+| `fin_earnings_dates.csv` | 채택된 실적 발표일(t*: 추정→확정전환 89건 + 신규확정등장 1건) 1건 | 종목코드, 종목명, 변경일, 직전거래일, 공백일수, 공백재개(>10일), 유형, 신규확정결산기, 추정→확정결산기, 빈추가결산기, 수정결산기, 수정항목, Q포함, Y포함, 미래결산기경고, 채택_t* | 90 |
+| `fin_est_only_changes.csv` | 확정 실적은 그대로고 추정치 `(E)`만 바뀐 종목×거래일 1건 | 종목코드, 종목명, 변경일, 직전거래일, 공백일수 | 197 |
+| `fin_q1_data_audit.csv` | 재무 1 원자료·복원 패널·자본이벤트 보정·중앙값 감사 항목 1개 | item, value | 17 |
+| `fin_q1_table.csv` | 손해보험 보통주 종목 1개 (초기·최종 OPM, 변화폭, 누적수익률, 4분면) | 종목코드, 종목명, 유형, 관측시작일, 관측종료일, 관측거래일수, 초기결산기, 최종결산기, 초기OPM(%), 최종OPM(%), OPM변화(%p), 평균OPM_보조(%), 누적수익률(%), 그룹구분 | 10 |
+| `fin_q1_stats.csv` | 표본(전체 10·원수재보험 8) × 설명변수 상관·회귀 통계 1행 | 표본, 설명변수, pearson_r, pearson_p, spearman_rho, spearman_p, slope, intercept | 6 |
+| `fin_q2_data_audit.csv` | 재무 2 원자료·시장수익률·제외 내역·시차 진단 감사 항목 1개 | item, value | 32 |
+| `fin_q2_events.csv` | 재무 2 유효 분기 실적 발표 이벤트 1건 (±10일 시장조정·미조정 CAR) | 종목코드, 종목명, 업종유형, 이벤트유형, 결산분기, 동일일_Q개수, 발표일, 직전거래일, 추정영업이익, 확정영업이익, 서프라이즈율(%), 구분, abs_surp_ge5, t-10~t+10(21열), raw_t-10~raw_t+10(21열) | 27 |
+| `fin_q2_curves.csv` | 재무 2 그룹(Beat·Miss) × 경과일(k=-10~+10) CAR 요약 1행 | 구분, k, 시점, n, mean, median, se | 42 |
+| `fin_q2_speed.csv` | 재무 2 경과 시점별 Beat vs Miss CAR·격차·유의성 검정 1행 | 시점, Beat_n, Beat_평균(%), Beat_중앙값(%), Beat_p0, Miss_n, Miss_평균(%), Miss_중앙값(%), Miss_p0, 평균격차(%p), 중앙값격차(%p), Welch_t, t_pvalue, MWU_pvalue | 8 |
+| `fin_q2_sensitivity.csv` | 재무 2 민감도 조건(4종) × 주요 시점(5개) 요약 1행 | 민감도구분, 시점, Beat_n, Miss_n, Beat_평균(%), Miss_평균(%), 평균격차(%p), 중앙값격차(%p), t_pvalue, MWU_pvalue | 20 |
+| `fin_q2_lag_diag.csv` | 재무 2 표 반영일(t*) 시차 진단 그룹(2종) × k(-40~+10) 1행 | group, k, n_ar, abs_ar_mean, abs_ar_med, n_vol, vol_ratio_mean, vol_ratio_med | 102 |
+| `fin_q3_data_audit.csv` | 재무 3 복원 검증·표본 제외 내역·전체 오차 요약 감사 항목 1개 | item, value | 19 |
+| `fin_q3_events.csv` | 재무 3 유효 분기 추정치 오차·수정횟수·ΔAPE 이벤트 1건 | 종목코드, 종목명, 유형, 결산분기, 발표일, 직전추정일, 추정관측일수, 추정수정횟수, 초기추정, 직전추정, 확정영업이익, 오차금액, MPE, APE, APE_init, ΔAPE, 수정률60일, 방향 | 35 |
+| `fin_q3_by_firm.csv` | 재무 3 손해보험 종목 1개 (유효 6개사 + 미제공 4개사) | 종목코드, 종목명, 전체분기발표수, 유효분기수, MAPE, MedAPE, 최대APE, MPE, 중앙MPE, 평균오차금액, Beat, Miss, Inline, 평균수정횟수, 평균60일수정률, 평균ΔAPE, 커버리지 | 10 |
+| `fin_q3_by_qtr.csv` | 재무 3 결산분기(`2024.03`~`2026.06`) 1개 | 결산분기, 유효종목수, Beat, Miss, Inline, 상회비율, 하회비율, 일치비율, 평균MPE, 중앙MPE, 평균MAPE | 10 |
+| `fin_q3_traj_summary.csv` | 재무 3 그룹(All·Beat·Miss) × 발표 전 k(-60~-1) 괴리율 요약 1행 | 그룹, k, n, mean_gap_pct, median_gap_pct | 180 |
 
-*(재무 2~재무 5 CSV 생성 후 아래에 행 추가 예정)*
+*(재무 4~재무 5 CSV 생성 후 아래에 행 추가 예정)*
+
