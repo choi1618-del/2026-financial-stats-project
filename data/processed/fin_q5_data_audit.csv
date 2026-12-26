@@ -1,0 +1,26 @@
+﻿item,value
+price_file,q3_0_daily.csv.gz
+stmt_is_est_1_after_20250801,5560
+max_period_filter,2026.09
+freq_priority,Q 우선 (동일 date·period 기준)
+n_nonlife_common_stocks,10
+n_base_same_period,9
+n_direct_ins_reins,7
+n_ga,2
+n_new_listing_sep,1
+base9_start_date,2024-04-16
+base9_end_date,2026-09-01
+base9_trade_days_min_max,573~573
+pre_first_act_backfilled_rows,153
+pre_first_act_backfilled_detail,서울보증보험:153일
+low_pbr_lt1_cnt_base9,8
+low_pbr_lt1_pct_base9,88.89
+high_pbr_ge1_cnt_base9,1
+low_pbr_roe_pos_cnt,8
+low_pbr_roe_nonpos_cnt,0
+low_pbr_resolved_cnt_end,1
+low_pbr_kept_cnt_end,7
+low_pbr_ever_crossed_1_cnt,3
+calc_vs_reported_pbr_ratio_med,1.0521
+ln_decomp_resid_mean_pct,-34.4
+ln_decomp_resid_abs_max_pct,153.85
